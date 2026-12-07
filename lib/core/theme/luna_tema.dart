@@ -1,16 +1,28 @@
 import 'package:flutter/material.dart';
 import 'luna_boje.dart';
 
-/// Tema aplikacije. Hana na ovome gradi prebacivanje svijetla/tamna tema.
+/// Dostupne palete boja koje korisnica može odabrati u postavkama.
+enum LunaPaleta {
+  ruza('Ruža', LunaBoje.ruza),
+  lavanda('Lavanda', Color(0xFF9B7EDE)),
+  menta('Menta', Color(0xFF52B788));
+
+  final String naziv;
+  final Color osnovnaBoja;
+
+  const LunaPaleta(this.naziv, this.osnovnaBoja);
+}
+
+/// Tema aplikacije (svijetla i tamna varijanta za odabranu paletu).
 class LunaTema {
   LunaTema._();
 
-  static ThemeData svijetla() {
+  static ThemeData svijetla([LunaPaleta paleta = LunaPaleta.ruza]) {
     final sema = ColorScheme.fromSeed(
-      seedColor: LunaBoje.ruza,
+      seedColor: paleta.osnovnaBoja,
       brightness: Brightness.light,
     ).copyWith(
-      primary: LunaBoje.ruza,
+      primary: paleta.osnovnaBoja,
       secondary: LunaBoje.breskva,
       surface: LunaBoje.pozadina,
       error: LunaBoje.greska,
@@ -18,11 +30,13 @@ class LunaTema {
     return _napravi(sema, LunaBoje.pozadina);
   }
 
-  static ThemeData tamna() {
+  static ThemeData tamna([LunaPaleta paleta = LunaPaleta.ruza]) {
     final sema = ColorScheme.fromSeed(
-      seedColor: LunaBoje.ruza,
+      seedColor: paleta.osnovnaBoja,
       brightness: Brightness.dark,
-    ).copyWith(primary: LunaBoje.ruza);
+    ).copyWith(
+      primary: paleta.osnovnaBoja,
+    );
     return _napravi(sema, sema.surface);
   }
 

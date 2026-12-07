@@ -1,9 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'core/rute.dart';
-import 'core/theme/luna_tema.dart';
+import 'core/theme/theme_provider.dart';
 
-void main() {
-  runApp(const LunaAplikacija());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  final themeProvider = ThemeProvider();
+  await themeProvider.ucitajPostavke();
+
+  runApp(
+    ChangeNotifierProvider.value(
+      value: themeProvider,
+      child: const LunaAplikacija(),
+    ),
+  );
 }
 
 class LunaAplikacija extends StatelessWidget {
@@ -11,11 +22,14 @@ class LunaAplikacija extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final themeProvider = context.watch<ThemeProvider>();
+
     return MaterialApp(
       title: 'Luna',
       debugShowCheckedModeBanner: false,
-      theme: LunaTema.svijetla(),
-      darkTheme: LunaTema.tamna(),
+      theme: themeProvider.svijetlaTema,
+      darkTheme: themeProvider.tamnaTema,
+      themeMode: themeProvider.rezimTeme,
       initialRoute: Rute.splash,
       routes: Rute.mapa,
     );
