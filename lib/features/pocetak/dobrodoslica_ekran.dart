@@ -42,7 +42,12 @@ class DobrodoslicaEkran extends StatelessWidget {
                 ispunjeno: false,
                 onPressed: () => Navigator.pushNamed(context, Rute.prijava),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 8),
+              TextButton(
+                onPressed: () => Navigator.pushNamed(context, Rute.oAplikaciji),
+                child: const Text('O aplikaciji'),
+              ),
+              const SizedBox(height: 8),
             ],
           ),
         ),
