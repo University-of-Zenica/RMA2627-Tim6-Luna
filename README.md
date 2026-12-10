@@ -20,7 +20,18 @@ flutter run
 ```
 
 ## Pokretanje backenda
-Backend se dodaje u folder `backend/`. Upute će biti dopunjene.
+Potreban je Node.js 22 ili noviji.
+```bash
+cd backend
+npm install
+copy .env.example .env   # pa u .env upiši svoju JWT_TAJNA
+npm run dev
+```
+Server radi na `http://localhost:3000`. Provjera: `http://localhost:3000/api/zdravlje`.
+
+Endpointi:
+- `POST /api/auth/registracija` `{ime, email, lozinka}`
+- `POST /api/auth/prijava` `{email, lozinka}` vraća `{token, korisnik}`
 
 ## Struktura
 - `lib/core/`: teme, zajednički widgeti, API klijent, pomoćne funkcije
