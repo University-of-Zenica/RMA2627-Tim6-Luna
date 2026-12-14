@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'core/rute.dart';
 import 'core/theme/theme_provider.dart';
+import 'data/baza/baza_podataka.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await BazaPodataka.instanca.baza; // otvara bazu i kreira tabele
 
   final themeProvider = ThemeProvider();
   await themeProvider.ucitajPostavke();
