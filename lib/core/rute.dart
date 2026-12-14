@@ -4,6 +4,7 @@ import '../features/pocetak/dobrodoslica_ekran.dart';
 import '../features/pocetak/splash_ekran.dart';
 import '../features/pocetak/uvod_ekran.dart';
 import '../features/postavke/postavke_teme_ekran.dart';
+import '../features/profil/profil_ekran.dart';
 import 'widgets/luna_app_bar.dart';
 
 /// Nazivi ruta i mapa ruta. Alma i Hana se dodaju ovdje.
@@ -16,6 +17,7 @@ class Rute {
   static const prijava = '/prijava';
   static const postavkeTeme = '/postavke-teme';
   static const oAplikaciji = '/o-aplikaciji';
+  static const profil = '/profil';
 
   static final Map<String, WidgetBuilder> mapa = {
     splash: (_) => const SplashEkran(),
@@ -24,6 +26,7 @@ class Rute {
     prijava: (_) => const _PrivremenaPrijava(),
     postavkeTeme: (_) => const PostavkeTemeEkran(),
     oAplikaciji: (_) => const OAplikacijiEkran(),
+    profil: (_) => const ProfilEkran(),
   };
 }
 

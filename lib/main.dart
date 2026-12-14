@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'core/rute.dart';
 import 'core/theme/theme_provider.dart';
 import 'data/baza/baza_podataka.dart';
+import 'features/profil/profil_provider.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -11,9 +12,15 @@ Future<void> main() async {
   final themeProvider = ThemeProvider();
   await themeProvider.ucitajPostavke();
 
+  final profilProvider = ProfilProvider();
+  await profilProvider.ucitajProfil();
+
   runApp(
-    ChangeNotifierProvider.value(
-      value: themeProvider,
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(value: themeProvider),
+        ChangeNotifierProvider.value(value: profilProvider),
+      ],
       child: const LunaAplikacija(),
     ),
   );
