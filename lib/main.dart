@@ -4,6 +4,7 @@ import 'core/rute.dart';
 import 'core/theme/theme_provider.dart';
 import 'data/baza/baza_podataka.dart';
 import 'features/autentifikacija/auth_provider.dart';
+import 'features/profil/profil_provider.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -14,12 +15,15 @@ Future<void> main() async {
 
   final authProvider = AuthProvider();
   await authProvider.ucitajSesiju();
+  final profilProvider = ProfilProvider();
+  await profilProvider.ucitajProfil();
 
   runApp(
     MultiProvider(
       providers: [
         ChangeNotifierProvider.value(value: themeProvider),
         ChangeNotifierProvider.value(value: authProvider),
+        ChangeNotifierProvider.value(value: profilProvider),
       ],
       child: const LunaAplikacija(),
     ),
