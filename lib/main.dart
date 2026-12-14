@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'core/rute.dart';
 import 'core/theme/theme_provider.dart';
 import 'data/baza/baza_podataka.dart';
+import 'features/autentifikacija/auth_provider.dart';
 import 'features/profil/profil_provider.dart';
 
 Future<void> main() async {
@@ -12,6 +13,8 @@ Future<void> main() async {
   final themeProvider = ThemeProvider();
   await themeProvider.ucitajPostavke();
 
+  final authProvider = AuthProvider();
+  await authProvider.ucitajSesiju();
   final profilProvider = ProfilProvider();
   await profilProvider.ucitajProfil();
 
@@ -19,6 +22,7 @@ Future<void> main() async {
     MultiProvider(
       providers: [
         ChangeNotifierProvider.value(value: themeProvider),
+        ChangeNotifierProvider.value(value: authProvider),
         ChangeNotifierProvider.value(value: profilProvider),
       ],
       child: const LunaAplikacija(),
