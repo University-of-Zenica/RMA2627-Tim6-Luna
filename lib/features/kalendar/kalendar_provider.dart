@@ -1,17 +1,32 @@
 import 'package:flutter/foundation.dart';
 import '../../core/utils/datum_pomocnik.dart';
+import '../../core/utils/predikcija_ciklusa.dart';
 import '../../data/modeli/ciklus.dart';
+import '../../data/modeli/faza_ciklusa.dart';
 import '../../data/repozitoriji/ciklus_repozitorij.dart';
 
-/// Drži listu ciklusa i pravila za upis početka i kraja menstruacije.
+/// Drži listu ciklusa, pravila za upis i predikciju za prikaz u kalendaru.
 class KalendarProvider extends ChangeNotifier {
   final CiklusRepozitorij _repozitorij;
+  final int _zadanaDuzinaCiklusa;
+  final int _zadanoTrajanjeMenstruacije;
 
-  KalendarProvider(this._repozitorij);
+  KalendarProvider(
+    this._repozitorij, {
+    int zadanaDuzinaCiklusa = PredikcijaCiklusa.zadanaDuzinaCiklusa,
+    int zadanoTrajanjeMenstruacije =
+        PredikcijaCiklusa.zadanoTrajanjeMenstruacije,
+  })  : _zadanaDuzinaCiklusa = zadanaDuzinaCiklusa,
+        _zadanoTrajanjeMenstruacije = zadanoTrajanjeMenstruacije;
 
   List<Ciklus> _ciklusi = [];
+  Set<DateTime> _predvidjeniDani = {};
+  DateTime? _sljedecaMenstruacija;
+  FazaCiklusa? _faza;
 
   List<Ciklus> get ciklusi => _ciklusi;
+  DateTime? get sljedecaMenstruacija => _sljedecaMenstruacija;
+  FazaCiklusa? get faza => _faza;
 
   /// Ciklus koji još nema kraj, ili null ako ga nema.
   Ciklus? get ciklusUToku {
@@ -25,7 +40,29 @@ class KalendarProvider extends ChangeNotifier {
 
   Future<void> ucitaj() async {
     _ciklusi = await _repozitorij.dohvatiCikluse();
+    _izracunajPredikciju();
     notifyListeners();
+  }
+
+  void _izracunajPredikciju() {
+    final danas = DatumPomocnik.samoDatum(DateTime.now());
+
+    _sljedecaMenstruacija = PredikcijaCiklusa.sljedecaMenstruacija(
+      _ciklusi,
+      zadanaDuzina: _zadanaDuzinaCiklusa,
+    );
+    _faza = PredikcijaCiklusa.trenutnaFaza(
+      _ciklusi,
+      zadanaDuzina: _zadanaDuzinaCiklusa,
+    );
+
+    // Predviđene dane prikazujemo samo od danas nadalje,
+    // i ne preko dana koji su već stvarna menstruacija.
+    _predvidjeniDani = PredikcijaCiklusa.predvidjeniDani(
+      _ciklusi,
+      zadanaDuzina: _zadanaDuzinaCiklusa,
+      zadanoTrajanje: _zadanoTrajanjeMenstruacije,
+    ).where((dan) => !dan.isBefore(danas) && !jeDanMenstruacije(dan)).toSet();
   }
 
   /// Da li je taj dan unutar neke menstruacije (uključujući prvi i zadnji dan).
@@ -39,6 +76,10 @@ class KalendarProvider extends ChangeNotifier {
     }
     return false;
   }
+
+  /// Da li je taj dan predviđen kao dan menstruacije.
+  bool jePredvidjenDan(DateTime dan) =>
+      _predvidjeniDani.contains(DatumPomocnik.samoDatum(dan));
 
   /// Vraća tekst greške ili null ako je sve uspjelo.
   Future<String?> zabiljeziPocetak(DateTime dan) async {

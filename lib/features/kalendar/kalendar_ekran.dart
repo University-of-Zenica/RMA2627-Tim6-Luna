@@ -57,20 +57,27 @@ class _KalendarEkranState extends State<KalendarEkran> {
     }
   }
 
-  /// Obojeni krug za dane menstruacije. Za ostale dane vraća null,
-  /// pa kalendar koristi svoj uobičajeni izgled.
-  Widget? _celijaMenstruacije(KalendarProvider provider, DateTime dan) {
-    if (!provider.jeDanMenstruacije(dan)) return null;
+  /// Obojeni krug za dane menstruacije (puna boja) i predviđene dane (blijeda).
+  /// Za ostale dane vraća null, pa kalendar koristi svoj uobičajeni izgled.
+  Widget? _celijaDana(KalendarProvider provider, DateTime dan) {
+    final jeMenstruacija = provider.jeDanMenstruacije(dan);
+    final jePredvidjen = provider.jePredvidjenDan(dan);
+    if (!jeMenstruacija && !jePredvidjen) return null;
+
     return Container(
       margin: const EdgeInsets.all(6),
       alignment: Alignment.center,
-      decoration: const BoxDecoration(
-        color: LunaBoje.menstruacija,
+      decoration: BoxDecoration(
+        color: jeMenstruacija
+            ? LunaBoje.menstruacija
+            : LunaBoje.predvidjenaMenstruacija,
         shape: BoxShape.circle,
       ),
       child: Text(
         '${dan.day}',
-        style: const TextStyle(color: Colors.white),
+        style: TextStyle(
+          color: jeMenstruacija ? Colors.white : LunaBoje.tekst,
+        ),
       ),
     );
   }
@@ -79,7 +86,8 @@ class _KalendarEkranState extends State<KalendarEkran> {
     final pocetak = _formatDatuma.format(ciklus.pocetak);
     if (ciklus.kraj == null) return '$pocetak – u toku';
     final kraj = _formatDatuma.format(ciklus.kraj!);
-    final trajanje = ciklus.kraj!.difference(ciklus.pocetak).inDays + 1;
+    final trajanje =
+        DatumPomocnik.razlikaUDanima(ciklus.pocetak, ciklus.kraj!) + 1;
     return '$pocetak – $kraj ($trajanje dana)';
   }
 
@@ -116,19 +124,60 @@ class _KalendarEkranState extends State<KalendarEkran> {
               onPageChanged: (fokusirani) => _fokusiraniDan = fokusirani,
               calendarBuilders: CalendarBuilders(
                 defaultBuilder: (kontekst, dan, fokusirani) =>
-                    _celijaMenstruacije(provider, dan),
+                    _celijaDana(provider, dan),
                 todayBuilder: (kontekst, dan, fokusirani) =>
-                    _celijaMenstruacije(provider, dan),
+                    _celijaDana(provider, dan),
               ),
             ),
           ),
           const SizedBox(height: 12),
-          Row(
+          Wrap(
+            spacing: 16,
+            runSpacing: 4,
             children: [
-              const Icon(Icons.circle, size: 14, color: LunaBoje.menstruacija),
-              const SizedBox(width: 6),
-              Text('Menstruacija', style: tekstTema.bodySmall),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.circle, size: 14, color: LunaBoje.menstruacija),
+                  const SizedBox(width: 6),
+                  Text('Menstruacija', style: tekstTema.bodySmall),
+                ],
+              ),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.circle,
+                      size: 14, color: LunaBoje.predvidjenaMenstruacija),
+                  const SizedBox(width: 6),
+                  Text('Predviđena menstruacija', style: tekstTema.bodySmall),
+                ],
+              ),
             ],
+          ),
+          const SizedBox(height: 12),
+          LunaKartica(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Trenutna faza: ${provider.faza?.naziv ?? 'nema dovoljno podataka'}',
+                  style: tekstTema.bodyMedium,
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  provider.sljedecaMenstruacija == null
+                      ? 'Sljedeća menstruacija: nema dovoljno podataka'
+                      : 'Sljedeća menstruacija (procjena): '
+                          '${_formatDatuma.format(provider.sljedecaMenstruacija!)}',
+                  style: tekstTema.bodyMedium,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'Ovo je procjena na osnovu tvojih prethodnih ciklusa.',
+                  style: tekstTema.bodySmall,
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: 16),
           Text(
@@ -140,7 +189,9 @@ class _KalendarEkranState extends State<KalendarEkran> {
             tekst: provider.imaCiklusUToku
                 ? 'Kraj menstruacije'
                 : 'Početak menstruacije',
-            ikona: provider.imaCiklusUToku ? Icons.stop_circle_outlined : Icons.water_drop,
+            ikona: provider.imaCiklusUToku
+                ? Icons.stop_circle_outlined
+                : Icons.water_drop,
             onPressed: () => _naPritisakDugmeta(provider),
           ),
           const SizedBox(height: 24),
