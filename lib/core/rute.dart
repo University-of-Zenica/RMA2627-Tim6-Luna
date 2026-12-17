@@ -9,6 +9,10 @@ import '../features/pocetak/splash_ekran.dart';
 import '../features/pocetak/uvod_ekran.dart';
 import '../features/postavke/postavke_teme_ekran.dart';
 import '../features/profil/profil_ekran.dart';
+import 'package:provider/provider.dart';
+import '../data/repozitoriji/ciklus_repozitorij.dart';
+import '../features/kalendar/kalendar_ekran.dart';
+import '../features/kalendar/kalendar_provider.dart';
 
 /// Nazivi ruta i mapa ruta. Alma i Hana se dodaju ovdje.
 class Rute {
@@ -22,6 +26,7 @@ class Rute {
   static const pocetna = '/pocetna';
   static const postavkeTeme = '/postavke-teme';
   static const oAplikaciji = '/o-aplikaciji';
+  static const kalendar = '/kalendar';
   static const profil = '/profil';
   static const obavijesti = '/obavijesti';
 
@@ -34,6 +39,10 @@ class Rute {
     pocetna: (_) => const PocetnaEkran(),
     postavkeTeme: (_) => const PostavkeTemeEkran(),
     oAplikaciji: (_) => const OAplikacijiEkran(),
+    kalendar: (_) => ChangeNotifierProvider(
+          create: (_) => KalendarProvider(CiklusRepozitorij())..ucitaj(),
+          child: const KalendarEkran(),
+        ),
     profil: (_) => const ProfilEkran(),
     obavijesti: (_) => const ObavijestiEkran(),
   };
