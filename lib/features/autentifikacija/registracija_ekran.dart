@@ -9,6 +9,7 @@ import '../../core/widgets/luna_input_polje.dart';
 import '../../core/widgets/luna_mjesec.dart';
 import '../../core/widgets/luna_pozadina.dart';
 import 'auth_provider.dart';
+import '../../core/prevodi.dart';
 
 class RegistracijaEkran extends StatefulWidget {
   const RegistracijaEkran({super.key});
@@ -56,10 +57,11 @@ class _RegistracijaEkranState extends State<RegistracijaEkran> {
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
     final ucitava = context.watch<AuthProvider>().ucitava;
+    final porukaPoklapanje = context.t('lozinke_ne_poklapaju');
 
     return Scaffold(
       extendBodyBehindAppBar: true,
-      appBar: const LunaAppBar(naslov: 'Registracija'),
+      appBar: LunaAppBar(naslov: context.t('registracija')),
       body: LunaPozadina(
         child: Center(
           child: SingleChildScrollView(
@@ -71,17 +73,17 @@ class _RegistracijaEkranState extends State<RegistracijaEkran> {
                 children: [
                   const LunaMjesec(velicina: 80),
                   const SizedBox(height: 16),
-                  Text('Napravi račun', style: tema.textTheme.headlineMedium),
+                  Text(context.t('registracija_naslov'), style: tema.textTheme.headlineMedium),
                   const SizedBox(height: 24),
                   LunaInputPolje(
-                    labela: 'Ime',
+                    labela: context.t('ime'),
                     ikona: Icons.person_outline_rounded,
                     controller: _ime,
                     validator: Validacija.ime,
                   ),
                   const SizedBox(height: 16),
                   LunaInputPolje(
-                    labela: 'Email',
+                    labela: context.t('email'),
                     ikona: Icons.email_outlined,
                     controller: _email,
                     tip: TextInputType.emailAddress,
@@ -89,7 +91,7 @@ class _RegistracijaEkranState extends State<RegistracijaEkran> {
                   ),
                   const SizedBox(height: 16),
                   LunaInputPolje(
-                    labela: 'Lozinka',
+                    labela: context.t('lozinka'),
                     ikona: Icons.lock_outline_rounded,
                     controller: _lozinka,
                     sakrijTekst: true,
@@ -97,16 +99,16 @@ class _RegistracijaEkranState extends State<RegistracijaEkran> {
                   ),
                   const SizedBox(height: 16),
                   LunaInputPolje(
-                    labela: 'Potvrdi lozinku',
+                    labela: context.t('potvrdi_lozinku'),
                     ikona: Icons.lock_outline_rounded,
                     controller: _potvrda,
                     sakrijTekst: true,
                     validator: (v) =>
-                        v != _lozinka.text ? 'Lozinke se ne poklapaju.' : null,
+                        v != _lozinka.text ? porukaPoklapanje : null,
                   ),
                   const SizedBox(height: 24),
                   LunaDugme(
-                    tekst: 'Registruj se',
+                    tekst: context.t('registruj_se'),
                     ucitava: ucitava,
                     onPressed: _registruj,
                   ),
@@ -118,7 +120,7 @@ class _RegistracijaEkranState extends State<RegistracijaEkran> {
                               context,
                               Rute.prijava,
                             ),
-                    child: const Text('Već imaš račun? Prijavi se'),
+                    child: Text(context.t('vec_imas_racun')),
                   ),
                 ],
               ),

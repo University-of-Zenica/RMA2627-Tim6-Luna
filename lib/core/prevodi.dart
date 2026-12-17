@@ -1,0 +1,137 @@
+import 'package:flutter/widgets.dart';
+import 'package:provider/provider.dart';
+import 'postavke_provider.dart';
+
+/// Svi tekstovi aplikacije na dva jezika. Ključ je isti, a tekst zavisi od jezika.
+/// Ako tekst za neki jezik ne postoji, koristi se bosanski, a ako ni njega nema, sam ključ.
+class Prevodi {
+  Prevodi._();
+
+  static String dohvati(LunaJezik jezik, String kljuc) {
+    return _tekstovi[jezik.kod]?[kljuc] ?? _tekstovi['bs']?[kljuc] ?? kljuc;
+  }
+
+  static const Map<String, Map<String, String>> _tekstovi = {
+    'bs': {
+      // Opšte
+      'postavke': 'Postavke',
+      'o_aplikaciji': 'O aplikaciji',
+      'email': 'Email',
+      'lozinka': 'Lozinka',
+      'ime': 'Ime',
+
+      // Dobrodošlica i uvod
+      'dobrodoslica_podnaslov': 'Tvoj ciklus, tvoj ritam',
+      'zapocni': 'Započni',
+      'vec_imam_racun': 'Već imam račun',
+      'preskoci': 'Preskoči',
+      'dalje': 'Dalje',
+      'pocni': 'Počni',
+      'slajd1_naslov': 'Prati svoj ciklus',
+      'slajd1_opis':
+          'Bilježi početak i kraj menstruacije i saznaj kada možeš očekivati sljedeću.',
+      'slajd2_naslov': 'Razumij svoje tijelo',
+      'slajd2_opis': 'Svakodnevno unosi simptome, raspoloženje, energiju i san.',
+      'slajd3_naslov': 'Plodni dani i ovulacija',
+      'slajd3_opis':
+          'Procjena plodnog perioda na osnovu historije tvojih ciklusa.',
+      'slajd4_naslov': 'Podsjetnici i izvještaji',
+      'slajd4_opis': 'Obavijesti koje ne zaboravljaju i PDF izvještaj za ginekologa.',
+
+      // Prijava i registracija
+      'prijava': 'Prijava',
+      'prijava_naslov': 'Dobro došla nazad',
+      'prijavi_se': 'Prijavi se',
+      'nemas_racun': 'Nemaš račun? Registruj se',
+      'registracija': 'Registracija',
+      'registracija_naslov': 'Napravi račun',
+      'potvrdi_lozinku': 'Potvrdi lozinku',
+      'registruj_se': 'Registruj se',
+      'vec_imas_racun': 'Već imaš račun? Prijavi se',
+      'lozinke_ne_poklapaju': 'Lozinke se ne poklapaju.',
+
+      // Početna
+      'zdravo': 'Zdravo',
+      'odjavi_se': 'Odjavi se',
+
+      // Postavke
+      'jezik': 'Jezik',
+      'pristupacnost': 'Pristupačnost',
+      'velicina_teksta': 'Veličina teksta',
+      'font_mali': 'Mali',
+      'font_normalan': 'Normalan',
+      'font_veliki': 'Veliki',
+      'font_najveci': 'Najveći',
+      'visoki_kontrast': 'Visoki kontrast',
+      'visoki_kontrast_opis':
+          'Jače boje teksta i dugmadi radi bolje čitljivosti',
+      'izgled_tema': 'Izgled i tema',
+    },
+    'en': {
+      // General
+      'postavke': 'Settings',
+      'o_aplikaciji': 'About',
+      'email': 'Email',
+      'lozinka': 'Password',
+      'ime': 'Name',
+
+      // Welcome and intro
+      'dobrodoslica_podnaslov': 'Your cycle, your rhythm',
+      'zapocni': 'Get started',
+      'vec_imam_racun': 'I already have an account',
+      'preskoci': 'Skip',
+      'dalje': 'Next',
+      'pocni': 'Start',
+      'slajd1_naslov': 'Track your cycle',
+      'slajd1_opis':
+          'Log the start and end of your period and find out when to expect the next one.',
+      'slajd2_naslov': 'Understand your body',
+      'slajd2_opis': 'Log symptoms, mood, energy and sleep every day.',
+      'slajd3_naslov': 'Fertile days and ovulation',
+      'slajd3_opis':
+          'Estimate your fertile window based on your cycle history.',
+      'slajd4_naslov': 'Reminders and reports',
+      'slajd4_opis':
+          'Notifications that never forget and a PDF report for your gynecologist.',
+
+      // Sign in and sign up
+      'prijava': 'Sign in',
+      'prijava_naslov': 'Welcome back',
+      'prijavi_se': 'Sign in',
+      'nemas_racun': "Don't have an account? Sign up",
+      'registracija': 'Sign up',
+      'registracija_naslov': 'Create an account',
+      'potvrdi_lozinku': 'Confirm password',
+      'registruj_se': 'Sign up',
+      'vec_imas_racun': 'Already have an account? Sign in',
+      'lozinke_ne_poklapaju': 'Passwords do not match.',
+
+      // Home
+      'zdravo': 'Hello',
+      'odjavi_se': 'Sign out',
+
+      // Settings
+      'jezik': 'Language',
+      'pristupacnost': 'Accessibility',
+      'velicina_teksta': 'Text size',
+      'font_mali': 'Small',
+      'font_normalan': 'Normal',
+      'font_veliki': 'Large',
+      'font_najveci': 'Largest',
+      'visoki_kontrast': 'High contrast',
+      'visoki_kontrast_opis':
+          'Stronger text and button colors for better readability',
+      'izgled_tema': 'Appearance and theme',
+    },
+  };
+}
+
+/// Skraćenica za prevod: context.t('kljuc').
+/// Koristi se samo unutar build metode, jer osvježava ekran kad se jezik promijeni.
+/// Za tekst unutar validatora ili klika prvo uzmi prevod na početku build metode.
+extension PrevodiKontekst on BuildContext {
+  String t(String kljuc) {
+    final jezik = Provider.of<PostavkeProvider>(this).jezik;
+    return Prevodi.dohvati(jezik, kljuc);
+  }
+}

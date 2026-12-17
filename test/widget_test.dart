@@ -1,5 +1,6 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:luna/core/postavke_provider.dart';
 import 'package:luna/core/theme/theme_provider.dart';
 import 'package:luna/features/autentifikacija/auth_provider.dart';
 import 'package:luna/main.dart';
@@ -14,6 +15,8 @@ void main() {
 
     final themeProvider = ThemeProvider();
     await themeProvider.ucitajPostavke();
+    final postavkeProvider = PostavkeProvider();
+    await postavkeProvider.ucitajPostavke();
     final authProvider = AuthProvider();
     await authProvider.ucitajSesiju();
 
@@ -21,6 +24,7 @@ void main() {
       MultiProvider(
         providers: [
           ChangeNotifierProvider.value(value: themeProvider),
+          ChangeNotifierProvider.value(value: postavkeProvider),
           ChangeNotifierProvider.value(value: authProvider),
         ],
         child: const LunaAplikacija(),

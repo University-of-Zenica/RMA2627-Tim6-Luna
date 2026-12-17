@@ -9,6 +9,8 @@ import '../features/pocetak/splash_ekran.dart';
 import '../features/pocetak/uvod_ekran.dart';
 import '../features/postavke/postavke_teme_ekran.dart';
 import '../features/profil/profil_ekran.dart';
+import 'widgets/luna_app_bar.dart';
+import '../features/postavke/postavke_ekran.dart';
 import 'package:provider/provider.dart';
 import '../data/repozitoriji/ciklus_repozitorij.dart';
 import '../features/kalendar/kalendar_ekran.dart';
@@ -28,6 +30,7 @@ class Rute {
   static const oAplikaciji = '/o-aplikaciji';
   static const kalendar = '/kalendar';
   static const profil = '/profil';
+  static const postavke = '/postavke';
   static const obavijesti = '/obavijesti';
 
   static final Map<String, WidgetBuilder> mapa = {
@@ -44,6 +47,7 @@ class Rute {
           child: const KalendarEkran(),
         ),
     profil: (_) => const ProfilEkran(),
+    postavke: (_) => const PostavkeEkran(),
     obavijesti: (_) => const ObavijestiEkran(),
   };
 }
