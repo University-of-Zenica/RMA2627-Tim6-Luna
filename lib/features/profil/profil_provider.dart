@@ -7,6 +7,7 @@ class ProfilProvider extends ChangeNotifier {
   static const _kljucEmail = 'profil_email';
   static const _kljucDuzinaCiklusa = 'profil_duzina_ciklusa';
   static const _kljucTrajanjeMenstruacije = 'profil_trajanje_menstruacije';
+  static const _kljucKorisnikId = 'profil_korisnik_id';
 
   String _ime = 'Korisnica';
   String _email = 'korisnica@luna.ba';
@@ -49,5 +50,24 @@ class ProfilProvider extends ChangeNotifier {
     await prefs.setString(_kljucEmail, _email);
     await prefs.setInt(_kljucDuzinaCiklusa, _duzinaCiklusa);
     await prefs.setInt(_kljucTrajanjeMenstruacije, _trajanjeMenstruacije);
+  }
+
+    /// Kad se prijavi drugi račun, profil dobija njegovo ime i email.
+  /// Ako je isti račun već usklađen, ništa se ne mijenja, pa izmjene u profilu ostaju.
+  Future<void> uskladiSaKorisnikom({
+    required int id,
+    required String ime,
+    required String email,
+  }) async {
+    final prefs = await SharedPreferences.getInstance();
+    if (prefs.getInt(_kljucKorisnikId) == id) return;
+
+    _ime = ime.trim();
+    _email = email.trim();
+    notifyListeners();
+
+    await prefs.setInt(_kljucKorisnikId, id);
+    await prefs.setString(_kljucIme, _ime);
+    await prefs.setString(_kljucEmail, _email);
   }
 }
