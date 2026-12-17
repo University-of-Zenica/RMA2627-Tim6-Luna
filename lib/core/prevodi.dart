@@ -66,6 +66,30 @@ class Prevodi {
       'visoki_kontrast_opis':
           'Jače boje teksta i dugmadi radi bolje čitljivosti',
       'izgled_tema': 'Izgled i tema',
+            // Dashboard
+      'dash_prazno_naslov': 'Dobrodošla u Lunu',
+      'dash_prazno_opis':
+          'Zabilježi početak posljednje menstruacije u kalendaru da bismo mogli procijeniti tvoj ciklus.',
+      'dash_unesi': 'Otvori kalendar',
+      'dash_faza': 'Trenutna faza',
+      'dash_dan_ciklusa': 'Dan ciklusa',
+      'dash_dana_do': 'Dana do sljedeće menstruacije',
+      'dash_danas': 'Menstruacija se očekuje danas',
+      'dash_kasni': 'Dana od procijenjenog početka menstruacije',
+      'dash_plodni_prozor': 'Plodni prozor',
+      'dash_plodni_sada': 'Danas si u plodnom prozoru',
+      'dash_plodni_uskoro': 'Plodni prozor tek dolazi',
+      'dash_plodni_proslo': 'Plodni prozor je prošao',
+      'dash_ovulacija': 'Procijenjena ovulacija',
+      'dash_procjena':
+          'Ovo su procjene na osnovu tvojih unosa. Ne koristi ih kao jedinu metodu kontracepcije.',
+      'dash_kalendar': 'Kalendar',
+      'dash_obavijesti': 'Obavijesti',
+      'dash_profil': 'Profil',
+      'faza_menstrualna': 'Menstrualna',
+      'faza_folikularna': 'Folikularna',
+      'faza_ovulacija': 'Ovulacija',
+      'faza_lutealna': 'Lutealna',
     },
     'en': {
       // General
@@ -122,6 +146,31 @@ class Prevodi {
       'visoki_kontrast_opis':
           'Stronger text and button colors for better readability',
       'izgled_tema': 'Appearance and theme',
+
+            // Dashboard
+      'dash_prazno_naslov': 'Welcome to Luna',
+      'dash_prazno_opis':
+          'Log the start of your last period in the calendar so we can estimate your cycle.',
+      'dash_unesi': 'Open calendar',
+      'dash_faza': 'Current phase',
+      'dash_dan_ciklusa': 'Cycle day',
+      'dash_dana_do': 'Days until your next period',
+      'dash_danas': 'Your period is expected today',
+      'dash_kasni': 'Days since your estimated period start',
+      'dash_plodni_prozor': 'Fertile window',
+      'dash_plodni_sada': 'You are in your fertile window today',
+      'dash_plodni_uskoro': 'Your fertile window is coming up',
+      'dash_plodni_proslo': 'Your fertile window has passed',
+      'dash_ovulacija': 'Estimated ovulation',
+      'dash_procjena':
+          'These are estimates based on your entries. Do not rely on them as your only method of contraception.',
+      'dash_kalendar': 'Calendar',
+      'dash_obavijesti': 'Notifications',
+      'dash_profil': 'Profile',
+      'faza_menstrualna': 'Menstrual',
+      'faza_folikularna': 'Follicular',
+      'faza_ovulacija': 'Ovulation',
+      'faza_lutealna': 'Luteal',
     },
   };
 }
