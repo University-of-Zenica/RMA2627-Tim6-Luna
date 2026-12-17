@@ -9,6 +9,7 @@ import '../../core/widgets/luna_input_polje.dart';
 import '../../core/widgets/luna_mjesec.dart';
 import '../../core/widgets/luna_pozadina.dart';
 import 'auth_provider.dart';
+import '../../core/prevodi.dart';
 
 class PrijavaEkran extends StatefulWidget {
   const PrijavaEkran({super.key});
@@ -54,7 +55,7 @@ class _PrijavaEkranState extends State<PrijavaEkran> {
 
     return Scaffold(
       extendBodyBehindAppBar: true,
-      appBar: const LunaAppBar(naslov: 'Prijava'),
+      appBar: LunaAppBar(naslov: context.t('prijava')),
       body: LunaPozadina(
         child: Center(
           child: SingleChildScrollView(
@@ -66,10 +67,10 @@ class _PrijavaEkranState extends State<PrijavaEkran> {
                 children: [
                   const LunaMjesec(velicina: 90),
                   const SizedBox(height: 16),
-                  Text('Dobro došla nazad', style: tema.textTheme.headlineMedium),
+                  Text(context.t('prijava_naslov'), style: tema.textTheme.headlineMedium),
                   const SizedBox(height: 24),
                   LunaInputPolje(
-                    labela: 'Email',
+                    labela: context.t('email'),
                     ikona: Icons.email_outlined,
                     controller: _email,
                     tip: TextInputType.emailAddress,
@@ -77,7 +78,7 @@ class _PrijavaEkranState extends State<PrijavaEkran> {
                   ),
                   const SizedBox(height: 16),
                   LunaInputPolje(
-                    labela: 'Lozinka',
+                    labela: context.t('lozinka'),
                     ikona: Icons.lock_outline_rounded,
                     controller: _lozinka,
                     sakrijTekst: true,
@@ -85,7 +86,7 @@ class _PrijavaEkranState extends State<PrijavaEkran> {
                   ),
                   const SizedBox(height: 24),
                   LunaDugme(
-                    tekst: 'Prijavi se',
+                    tekst: context.t('prijavi_se'),
                     ucitava: ucitava,
                     onPressed: _prijavi,
                   ),
@@ -97,7 +98,7 @@ class _PrijavaEkranState extends State<PrijavaEkran> {
                               context,
                               Rute.registracija,
                             ),
-                    child: const Text('Nemaš račun? Registruj se'),
+                    child: Text(context.t('nemas_racun')),
                   ),
                 ],
               ),

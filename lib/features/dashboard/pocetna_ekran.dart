@@ -5,6 +5,7 @@ import '../../core/widgets/luna_app_bar.dart';
 import '../../core/widgets/luna_dugme.dart';
 import '../../core/widgets/luna_pozadina.dart';
 import '../autentifikacija/auth_provider.dart';
+import '../../core/prevodi.dart';
 
 /// Privremena početna. U commitu 8 se zamjenjuje pravim dashboardom.
 class PocetnaEkran extends StatelessWidget {
@@ -16,7 +17,15 @@ class PocetnaEkran extends StatelessWidget {
 
     return Scaffold(
       extendBodyBehindAppBar: true,
-      appBar: const LunaAppBar(naslov: 'Luna'),
+      appBar: LunaAppBar(
+        naslov: 'Luna',
+        akcije: [
+          IconButton(
+            icon: const Icon(Icons.settings_rounded),
+            onPressed: () => Navigator.pushNamed(context, Rute.postavke),
+          ),
+        ],
+      ),
       body: LunaPozadina(
         child: Padding(
           padding: const EdgeInsets.all(24),
@@ -24,12 +33,12 @@ class PocetnaEkran extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-                'Zdravo, ${korisnik?.ime ?? ''}!',
+                '${context.t('zdravo')}, ${korisnik?.ime ?? ''}!',
                 style: Theme.of(context).textTheme.headlineMedium,
               ),
               const SizedBox(height: 32),
               LunaDugme(
-                tekst: 'Odjavi se',
+                tekst: context.t('odjavi_se'),
                 ispunjeno: false,
                 onPressed: () async {
                   await context.read<AuthProvider>().odjavi();
