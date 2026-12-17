@@ -15,4 +15,16 @@ class DatumPomocnik {
   /// Odsijeca sate i minute, ostaje samo datum (ponoć).
   static DateTime samoDatum(DateTime datum) =>
       DateTime(datum.year, datum.month, datum.day);
+
+  /// Dodaje (ili oduzima) dane. Sigurno je i kod prelaska na ljetno vrijeme.
+  static DateTime dodajDane(DateTime datum, int dani) =>
+      DateTime(datum.year, datum.month, datum.day + dani);
+
+  /// Broj kalendarskih dana između dva datuma (kraj - pocetak).
+  /// Koristi UTC, pa ljetno računanje vremena ne kvari rezultat.
+  static int razlikaUDanima(DateTime pocetak, DateTime kraj) {
+    final a = DateTime.utc(pocetak.year, pocetak.month, pocetak.day);
+    final b = DateTime.utc(kraj.year, kraj.month, kraj.day);
+    return b.difference(a).inDays;
+  }
 }

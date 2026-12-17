@@ -3,6 +3,7 @@ import '../features/about/o_aplikaciji_ekran.dart';
 import '../features/autentifikacija/prijava_ekran.dart';
 import '../features/autentifikacija/registracija_ekran.dart';
 import '../features/dashboard/pocetna_ekran.dart';
+import '../features/obavijesti/obavijesti_ekran.dart';
 import '../features/pocetak/dobrodoslica_ekran.dart';
 import '../features/pocetak/splash_ekran.dart';
 import '../features/pocetak/uvod_ekran.dart';
@@ -10,6 +11,10 @@ import '../features/postavke/postavke_teme_ekran.dart';
 import '../features/profil/profil_ekran.dart';
 import 'widgets/luna_app_bar.dart';
 import '../features/postavke/postavke_ekran.dart';
+import 'package:provider/provider.dart';
+import '../data/repozitoriji/ciklus_repozitorij.dart';
+import '../features/kalendar/kalendar_ekran.dart';
+import '../features/kalendar/kalendar_provider.dart';
 
 /// Nazivi ruta i mapa ruta. Alma i Hana se dodaju ovdje.
 class Rute {
@@ -23,8 +28,10 @@ class Rute {
   static const pocetna = '/pocetna';
   static const postavkeTeme = '/postavke-teme';
   static const oAplikaciji = '/o-aplikaciji';
+  static const kalendar = '/kalendar';
   static const profil = '/profil';
   static const postavke = '/postavke';
+  static const obavijesti = '/obavijesti';
 
   static final Map<String, WidgetBuilder> mapa = {
     splash: (_) => const SplashEkran(),
@@ -35,7 +42,12 @@ class Rute {
     pocetna: (_) => const PocetnaEkran(),
     postavkeTeme: (_) => const PostavkeTemeEkran(),
     oAplikaciji: (_) => const OAplikacijiEkran(),
+    kalendar: (_) => ChangeNotifierProvider(
+          create: (_) => KalendarProvider(CiklusRepozitorij())..ucitaj(),
+          child: const KalendarEkran(),
+        ),
     profil: (_) => const ProfilEkran(),
     postavke: (_) => const PostavkeEkran(),
+    obavijesti: (_) => const ObavijestiEkran(),
   };
 }

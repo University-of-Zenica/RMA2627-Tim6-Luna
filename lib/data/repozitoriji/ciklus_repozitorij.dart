@@ -5,6 +5,8 @@ import '../modeli/ciklus.dart';
 import '../modeli/dnevni_unos.dart';
 import '../modeli/ovulacijski_test.dart';
 import '../modeli/temperatura.dart';
+import '../../core/utils/predikcija_ciklusa.dart';
+import '../modeli/faza_ciklusa.dart';
 
 /// Jedino mjesto u aplikaciji gdje se piše SQL za podatke o ciklusu.
 class CiklusRepozitorij {
@@ -119,5 +121,26 @@ class CiklusRepozitorij {
   Future<void> obrisiOvulacijskiTest(int id) async {
     final db = await _bazaPodataka.baza;
     await db.delete('ovulacijski_testovi', where: 'id = ?', whereArgs: [id]);
+  }
+
+    // ---------- Predikcija (koristi je i Adin dashboard) ----------
+
+  /// Procijenjeni prvi dan sljedeće menstruacije, ili null ako nema ciklusa.
+  Future<DateTime?> procijeniSljedecuMenstruaciju({
+    int zadanaDuzina = PredikcijaCiklusa.zadanaDuzinaCiklusa,
+  }) async {
+    final ciklusi = await dohvatiCikluse();
+    return PredikcijaCiklusa.sljedecaMenstruacija(
+      ciklusi,
+      zadanaDuzina: zadanaDuzina,
+    );
+  }
+
+  /// Trenutna faza ciklusa, ili null ako nema ciklusa.
+  Future<FazaCiklusa?> trenutnaFaza({
+    int zadanaDuzina = PredikcijaCiklusa.zadanaDuzinaCiklusa,
+  }) async {
+    final ciklusi = await dohvatiCikluse();
+    return PredikcijaCiklusa.trenutnaFaza(ciklusi, zadanaDuzina: zadanaDuzina);
   }
 }
