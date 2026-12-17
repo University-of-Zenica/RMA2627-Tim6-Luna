@@ -136,7 +136,7 @@ class ObavijestiEkran extends StatelessWidget {
           LunaDugme(
             tekst: 'Pošalji testnu obavijest',
             ikona: Icons.notifications_active_outlined,
-            sekundarno: true,
+            ispunjeno: false,
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
