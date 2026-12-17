@@ -6,10 +6,12 @@ import 'data/baza/baza_podataka.dart';
 import 'features/autentifikacija/auth_provider.dart';
 import 'features/obavijesti/obavijesti_provider.dart';
 import 'features/profil/profil_provider.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await BazaPodataka.instanca.baza; // otvara bazu i kreira tabele
+  await initializeDateFormatting('bs'); // nazivi mjeseci i dana na bosanskom
 
   final themeProvider = ThemeProvider();
   await themeProvider.ucitajPostavke();
