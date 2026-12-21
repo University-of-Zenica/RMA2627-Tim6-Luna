@@ -16,6 +16,7 @@ import '../data/repozitoriji/ciklus_repozitorij.dart';
 import '../features/kalendar/kalendar_ekran.dart';
 import '../features/kalendar/kalendar_provider.dart';
 import '../features/analitika/analitika_ekran.dart';
+import '../features/izvjestaj/izvjestaj_ekran.dart';
 
 /// Nazivi ruta i mapa ruta. Alma i Hana se dodaju ovdje.
 class Rute {
@@ -34,6 +35,7 @@ class Rute {
   static const postavke = '/postavke';
   static const obavijesti = '/obavijesti';
   static const analitika = '/analitika';
+  static const izvjestaj = '/izvjestaj';
 
   static final Map<String, WidgetBuilder> mapa = {
     splash: (_) => const SplashEkran(),
@@ -52,5 +54,6 @@ class Rute {
     postavke: (_) => const PostavkeEkran(),
     obavijesti: (_) => const ObavijestiEkran(),
     analitika: (_) => const AnalitikaEkran(),
+    izvjestaj: (_) => const IzvjestajEkran(),
   };
 }

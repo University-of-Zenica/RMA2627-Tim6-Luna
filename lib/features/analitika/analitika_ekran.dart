@@ -7,6 +7,8 @@ import '../../core/widgets/luna_kartica.dart';
 import '../../core/widgets/luna_pozadina.dart';
 import '../../data/repozitoriji/ciklus_repozitorij.dart';
 import 'analitika_podaci.dart';
+import '../../core/rute.dart';
+import '../../core/widgets/luna_dugme.dart';
 
 class AnalitikaEkran extends StatefulWidget {
   const AnalitikaEkran({super.key});
@@ -64,6 +66,12 @@ class _AnalitikaEkranState extends State<AnalitikaEkran> {
                     _GrafKartica(podaci: podaci),
                   ],
                   const SizedBox(height: 12),
+                                    const SizedBox(height: 12),
+                  LunaDugme(
+                    tekst: context.t('iz_naslov'),
+                    ikona: Icons.picture_as_pdf_rounded,
+                    onPressed: () => Navigator.pushNamed(context, Rute.izvjestaj),
+                  ),
                   Text(
                     context.t('an_procjena'),
                     style: tema.textTheme.bodySmall?.copyWith(
