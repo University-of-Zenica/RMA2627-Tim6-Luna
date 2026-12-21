@@ -130,13 +130,21 @@ class _PocetnaEkranState extends State<PocetnaEkran> {
                       ),
                     ],
                     const SizedBox(height: 16),
-                    Row(
+                                        Row(
                       children: [
                         Expanded(
                           child: PrecacaKartica(
                             ikona: Icons.calendar_month_rounded,
                             naslov: context.t('dash_kalendar'),
                             naTap: () => _otvori(Rute.kalendar),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: PrecacaKartica(
+                            ikona: Icons.insights_rounded,
+                            naslov: context.t('an_naslov'),
+                            naTap: () => _otvori(Rute.analitika),
                           ),
                         ),
                         const SizedBox(width: 12),

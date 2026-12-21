@@ -90,6 +90,25 @@ class Prevodi {
       'faza_folikularna': 'Folikularna',
       'faza_ovulacija': 'Ovulacija',
       'faza_lutealna': 'Lutealna',
+
+            // Analitika
+      'an_naslov': 'Analitika',
+      'an_prosjek': 'Prosječna dužina ciklusa',
+      'an_najkraci': 'Najkraći ciklus',
+      'an_najduzi': 'Najduži ciklus',
+      'an_trajanje': 'Prosječno trajanje menstruacije',
+      'an_dana': 'dana',
+      'an_regularnost': 'Pravilnost ciklusa',
+      'an_regularan': 'Ciklusi su prilično redovni',
+      'an_regularan_opis': 'Dužine tvojih ciklusa se malo razlikuju.',
+      'an_nepravilan': 'Primijećena su odstupanja',
+      'an_nepravilan_opis':
+          'Dužine ciklusa se značajno razlikuju ili su izvan uobičajenog raspona (21-35 dana). Ako te brine, razgovaraj s ginekologom.',
+      'an_graf': 'Dužina ciklusa (dani)',
+      'an_prazno':
+          'Za analizu su potrebna bar dva zabilježena početka menstruacije. Unesi ih u kalendaru.',
+      'an_procjena':
+          'Ovo su statistike tvojih unosa i nisu medicinska dijagnoza.',
     },
     'en': {
       // General
@@ -171,6 +190,25 @@ class Prevodi {
       'faza_folikularna': 'Follicular',
       'faza_ovulacija': 'Ovulation',
       'faza_lutealna': 'Luteal',
+
+            // Analytics
+      'an_naslov': 'Analytics',
+      'an_prosjek': 'Average cycle length',
+      'an_najkraci': 'Shortest cycle',
+      'an_najduzi': 'Longest cycle',
+      'an_trajanje': 'Average period length',
+      'an_dana': 'days',
+      'an_regularnost': 'Cycle regularity',
+      'an_regularan': 'Your cycles are fairly regular',
+      'an_regularan_opis': 'The length of your cycles varies only a little.',
+      'an_nepravilan': 'Irregularities noticed',
+      'an_nepravilan_opis':
+          'Your cycle lengths differ a lot or fall outside the usual range (21-35 days). If you are concerned, talk to your gynecologist.',
+      'an_graf': 'Cycle length (days)',
+      'an_prazno':
+          'At least two logged period starts are needed for analysis. Add them in the calendar.',
+      'an_procjena':
+          'These are statistics of your entries and not a medical diagnosis.',
     },
   };
 }
