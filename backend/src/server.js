@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const authRute = require('./rute/auth');
+const profilRute = require('./rute/profil');
 
 if (!process.env.JWT_TAJNA) {
   console.error('Nedostaje JWT_TAJNA u .env fajlu.');
@@ -17,6 +18,7 @@ app.get('/api/zdravlje', (req, res) => {
 });
 
 app.use('/api/auth', authRute);
+app.use('/api/profil', profilRute);
 
 app.use((req, res) => {
   res.status(404).json({ poruka: 'Ruta ne postoji.' });
