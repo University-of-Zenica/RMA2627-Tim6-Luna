@@ -21,6 +21,16 @@ baza.exec(`
     azuriran TEXT NOT NULL DEFAULT (datetime('now')),
     FOREIGN KEY (korisnik_id) REFERENCES korisnici(id) ON DELETE CASCADE
   );
+
+  CREATE TABLE IF NOT EXISTS clanci (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    naslov TEXT NOT NULL,
+    faza TEXT NOT NULL,
+    kategorija TEXT NOT NULL,
+    sadrzaj TEXT NOT NULL,
+    vrijeme_citanja INTEGER NOT NULL DEFAULT 3,
+    kreiran TEXT NOT NULL DEFAULT (datetime('now'))
+  );
 `);
 
 module.exports = baza;
