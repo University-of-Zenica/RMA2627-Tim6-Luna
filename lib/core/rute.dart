@@ -16,6 +16,8 @@ import '../data/repozitoriji/ciklus_repozitorij.dart';
 import '../features/kalendar/kalendar_ekran.dart';
 import '../features/kalendar/kalendar_provider.dart';
 import '../features/analitika/analitika_ekran.dart';
+import '../features/simptomi/simptomi_ekran.dart';
+import '../features/simptomi/simptomi_provider.dart';
 
 /// Nazivi ruta i mapa ruta. Alma i Hana se dodaju ovdje.
 class Rute {
@@ -34,6 +36,7 @@ class Rute {
   static const postavke = '/postavke';
   static const obavijesti = '/obavijesti';
   static const analitika = '/analitika';
+  static const simptomi = '/simptomi';
 
   static final Map<String, WidgetBuilder> mapa = {
     splash: (_) => const SplashEkran(),
@@ -52,5 +55,12 @@ class Rute {
     postavke: (_) => const PostavkeEkran(),
     obavijesti: (_) => const ObavijestiEkran(),
     analitika: (_) => const AnalitikaEkran(),
+        simptomi: (kontekst) {
+      final datum = ModalRoute.of(kontekst)!.settings.arguments as DateTime;
+      return ChangeNotifierProvider(
+        create: (_) => SimptomiProvider(CiklusRepozitorij(), datum)..ucitaj(),
+        child: const SimptomiEkran(),
+      );
+    },
   };
 }
