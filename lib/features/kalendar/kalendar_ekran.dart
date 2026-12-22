@@ -9,6 +9,7 @@ import '../../core/widgets/luna_dugme.dart';
 import '../../core/widgets/luna_kartica.dart';
 import '../../data/modeli/ciklus.dart';
 import 'kalendar_provider.dart';
+import '../../core/rute.dart';
 
 class KalendarEkran extends StatefulWidget {
   const KalendarEkran({super.key});
@@ -193,6 +194,17 @@ class _KalendarEkranState extends State<KalendarEkran> {
                 ? Icons.stop_circle_outlined
                 : Icons.water_drop,
             onPressed: () => _naPritisakDugmeta(provider),
+          ),
+                    const SizedBox(height: 8),
+          LunaDugme(
+            tekst: 'Unos simptoma',
+            ikona: Icons.edit_note,
+            ispunjeno: false,
+            onPressed: () => Navigator.pushNamed(
+              context,
+              Rute.simptomi,
+              arguments: _odabraniDan,
+            ),
           ),
           const SizedBox(height: 24),
           Text('Historija ciklusa', style: tekstTema.titleMedium),
