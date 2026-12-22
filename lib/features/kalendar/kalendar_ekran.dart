@@ -206,6 +206,13 @@ class _KalendarEkranState extends State<KalendarEkran> {
               arguments: _odabraniDan,
             ),
           ),
+                    const SizedBox(height: 8),
+          LunaDugme(
+            tekst: 'Historija simptoma',
+            ikona: Icons.history,
+            ispunjeno: false,
+            onPressed: () => Navigator.pushNamed(context, Rute.historijaSimptoma),
+          ),
           const SizedBox(height: 24),
           Text('Historija ciklusa', style: tekstTema.titleMedium),
           const SizedBox(height: 8),

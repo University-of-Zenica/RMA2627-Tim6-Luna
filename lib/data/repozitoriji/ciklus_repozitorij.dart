@@ -67,6 +67,19 @@ class CiklusRepozitorij {
     return redovi.map(DnevniUnos.izMape).toList();
   }
 
+    /// Unosi za jedan mjesec, najnoviji prvi.
+  Future<List<DnevniUnos>> dohvatiDnevneUnoseZaMjesec(DateTime mjesec) async {
+    final db = await _bazaPodataka.baza;
+    final prefiks = DatumPomocnik.uTekst(mjesec).substring(0, 7); // "2026-12"
+    final redovi = await db.query(
+      'dnevni_unosi',
+      where: 'datum LIKE ?',
+      whereArgs: ['$prefiks-%'],
+      orderBy: 'datum DESC',
+    );
+    return redovi.map(DnevniUnos.izMape).toList();
+  }
+
   /// Ako unos za taj datum već postoji, zamjenjuje ga.
   Future<void> spremiDnevniUnos(DnevniUnos unos) async {
     final db = await _bazaPodataka.baza;
