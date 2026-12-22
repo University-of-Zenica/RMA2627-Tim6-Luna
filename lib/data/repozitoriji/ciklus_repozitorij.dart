@@ -7,6 +7,7 @@ import '../modeli/ovulacijski_test.dart';
 import '../modeli/temperatura.dart';
 import '../../core/utils/predikcija_ciklusa.dart';
 import '../modeli/faza_ciklusa.dart';
+import '../modeli/plodni_prozor.dart';
 
 /// Jedino mjesto u aplikaciji gdje se piše SQL za podatke o ciklusu.
 class CiklusRepozitorij {
@@ -155,5 +156,15 @@ class CiklusRepozitorij {
   }) async {
     final ciklusi = await dohvatiCikluse();
     return PredikcijaCiklusa.trenutnaFaza(ciklusi, zadanaDuzina: zadanaDuzina);
+  }
+  /// Najbliži plodni prozor (za Adin dashboard), ili null ako nema ciklusa.
+  Future<PlodniProzor?> plodniProzor({
+    int zadanaDuzina = PredikcijaCiklusa.zadanaDuzinaCiklusa,
+  }) async {
+    final ciklusi = await dohvatiCikluse();
+    return PredikcijaCiklusa.sljedeciPlodniProzor(
+      ciklusi,
+      zadanaDuzina: zadanaDuzina,
+    );
   }
 }

@@ -1,5 +1,4 @@
 import 'package:flutter/foundation.dart';
-import '../../core/utils/datum_pomocnik.dart';
 import '../../data/modeli/dnevni_unos.dart';
 import '../../data/repozitoriji/ciklus_repozitorij.dart';
 

@@ -1,6 +1,7 @@
 import '../../data/modeli/ciklus.dart';
 import '../../data/modeli/faza_ciklusa.dart';
 import 'datum_pomocnik.dart';
+import '../../data/modeli/plodni_prozor.dart';
 
 /// Čista logika predikcije (bez baze), pa je lako testirati.
 /// Sve je PROCJENA zasnovana na prosjeku prethodnih ciklusa.
@@ -14,6 +15,8 @@ class PredikcijaCiklusa {
   static const int maxIntervala = 6; // gledamo samo posljednjih 6
   static const int minDuzina = 15; // kraći razmak se ignoriše
   static const int maxDuzina = 60; // duži razmak se ignoriše
+  static const int danaPrijeOvulacije = 5; // početak plodnog prozora
+  static const int danaPoslijeOvulacije = 1; // kraj plodnog prozora
 
   static List<Ciklus> _poredaniPoPocetku(List<Ciklus> ciklusi) {
     final kopija = [...ciklusi];
@@ -139,5 +142,44 @@ class PredikcijaCiklusa {
       return FazaCiklusa.ovulacija;
     }
     return FazaCiklusa.lutealna;
+  }
+    /// Plodni prozori za tekući i naredne cikluse ([brojCiklusa] ukupno).
+  static List<PlodniProzor> plodniProzori(
+    List<Ciklus> ciklusi, {
+    int brojCiklusa = 3,
+    int zadanaDuzina = zadanaDuzinaCiklusa,
+  }) {
+    if (ciklusi.isEmpty) return [];
+
+    final zadnji = _poredaniPoPocetku(ciklusi).last;
+    final duzina = prosjecnaDuzinaCiklusa(ciklusi, zadana: zadanaDuzina);
+    final prozori = <PlodniProzor>[];
+
+    for (var i = 0; i < brojCiklusa; i++) {
+      // Sljedeća menstruacija tog ciklusa, pa ovulacija 14 dana prije nje.
+      final sljedeca =
+          DatumPomocnik.dodajDane(zadnji.pocetak, duzina * (i + 1));
+      final ovulacija = DatumPomocnik.dodajDane(sljedeca, -lutealnaFazaDana);
+      prozori.add(PlodniProzor(
+        pocetak: DatumPomocnik.dodajDane(ovulacija, -danaPrijeOvulacije),
+        ovulacija: ovulacija,
+        kraj: DatumPomocnik.dodajDane(ovulacija, danaPoslijeOvulacije),
+      ));
+    }
+    return prozori;
+  }
+
+  /// Prvi plodni prozor koji još nije završio (od [danas]), ili null.
+  static PlodniProzor? sljedeciPlodniProzor(
+    List<Ciklus> ciklusi, {
+    DateTime? danas,
+    int zadanaDuzina = zadanaDuzinaCiklusa,
+  }) {
+    final dan = DatumPomocnik.samoDatum(danas ?? DateTime.now());
+    for (final prozor
+        in plodniProzori(ciklusi, zadanaDuzina: zadanaDuzina)) {
+      if (!prozor.kraj.isBefore(dan)) return prozor;
+    }
+    return null;
   }
 }
