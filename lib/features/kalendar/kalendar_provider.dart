@@ -4,6 +4,7 @@ import '../../core/utils/predikcija_ciklusa.dart';
 import '../../data/modeli/ciklus.dart';
 import '../../data/modeli/faza_ciklusa.dart';
 import '../../data/repozitoriji/ciklus_repozitorij.dart';
+import '../../data/modeli/plodni_prozor.dart';
 
 /// Drži listu ciklusa, pravila za upis i predikciju za prikaz u kalendaru.
 class KalendarProvider extends ChangeNotifier {
@@ -23,10 +24,13 @@ class KalendarProvider extends ChangeNotifier {
   Set<DateTime> _predvidjeniDani = {};
   DateTime? _sljedecaMenstruacija;
   FazaCiklusa? _faza;
+  List<PlodniProzor> _plodniProzori = [];
+  PlodniProzor? _sljedeciPlodniProzor;
 
   List<Ciklus> get ciklusi => _ciklusi;
   DateTime? get sljedecaMenstruacija => _sljedecaMenstruacija;
   FazaCiklusa? get faza => _faza;
+    PlodniProzor? get sljedeciPlodniProzor => _sljedeciPlodniProzor;
 
   /// Ciklus koji još nema kraj, ili null ako ga nema.
   Ciklus? get ciklusUToku {
@@ -63,6 +67,14 @@ class KalendarProvider extends ChangeNotifier {
       zadanaDuzina: _zadanaDuzinaCiklusa,
       zadanoTrajanje: _zadanoTrajanjeMenstruacije,
     ).where((dan) => !dan.isBefore(danas) && !jeDanMenstruacije(dan)).toSet();
+      _plodniProzori = PredikcijaCiklusa.plodniProzori(
+      _ciklusi,
+      zadanaDuzina: _zadanaDuzinaCiklusa,
+    );
+    _sljedeciPlodniProzor = PredikcijaCiklusa.sljedeciPlodniProzor(
+      _ciklusi,
+      zadanaDuzina: _zadanaDuzinaCiklusa,
+    );
   }
 
   /// Da li je taj dan unutar neke menstruacije (uključujući prvi i zadnji dan).
@@ -76,7 +88,14 @@ class KalendarProvider extends ChangeNotifier {
     }
     return false;
   }
+  /// Da li je taj dan u procijenjenom plodnom prozoru.
+  bool jePlodanDan(DateTime dan) =>
+      _plodniProzori.any((prozor) => prozor.sadrzi(dan));
 
+  /// Da li je taj dan procijenjeni dan ovulacije.
+  bool jeOvulacija(DateTime dan) =>
+      _plodniProzori.any((prozor) => prozor.jeOvulacija(dan));
+      
   /// Da li je taj dan predviđen kao dan menstruacije.
   bool jePredvidjenDan(DateTime dan) =>
       _predvidjeniDani.contains(DatumPomocnik.samoDatum(dan));
