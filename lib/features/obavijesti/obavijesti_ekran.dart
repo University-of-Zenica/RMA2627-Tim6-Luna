@@ -134,15 +134,15 @@ class ObavijestiEkran extends StatelessWidget {
           ),
           const SizedBox(height: 28),
           LunaDugme(
-            tekst: 'Pošalji testnu obavijest',
+            tekst: 'Pošalji probnu obavijest',
             ikona: Icons.notifications_active_outlined,
             ispunjeno: false,
-            onPressed: () {
+            onPressed: () async {
+              await obavijesti.posaljiProbnuObavijest();
+              if (!context.mounted) return;
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    'Testni podsjetnik aktivan (zakazano u ${obavijesti.formatiranoVrijeme}).',
-                  ),
+                const SnackBar(
+                  content: Text('Probna obavijest stiže za 10 sekundi.'),
                 ),
               );
             },
