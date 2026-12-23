@@ -109,6 +109,12 @@ class Prevodi {
           'Za analizu su potrebna bar dva zabilježena početka menstruacije. Unesi ih u kalendaru.',
       'an_procjena':
           'Ovo su statistike tvojih unosa i nisu medicinska dijagnoza.',
+              // Članci
+      'cl_naslov': 'Savjeti i članci',
+      'cl_sve': 'Sve',
+      'cl_prazno': 'Nema članaka za odabranu fazu.',
+      'cl_min': 'min čitanja',
+      'cl_offline': 'Nema veze sa serverom. Prikazani su sačuvani članci.',
     },
     'en': {
       // General
@@ -209,6 +215,13 @@ class Prevodi {
           'At least two logged period starts are needed for analysis. Add them in the calendar.',
       'an_procjena':
           'These are statistics of your entries and not a medical diagnosis.',
+          // Articles
+      'cl_naslov': 'Tips and articles',
+      'cl_sve': 'All',
+      'cl_prazno': 'No articles for the selected phase.',
+      'cl_min': 'min read',
+      'cl_offline': 'No connection to the server. Showing saved articles.',
+      
     },
   };
 }
