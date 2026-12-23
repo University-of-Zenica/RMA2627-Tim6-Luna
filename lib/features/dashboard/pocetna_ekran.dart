@@ -86,6 +86,11 @@ class _PocetnaEkranState extends State<PocetnaEkran> {
         naslov: 'Luna',
         akcije: [
           IconButton(
+            tooltip: context.t('cl_naslov'),
+            icon: const Icon(Icons.menu_book_rounded),
+            onPressed: () => _otvori(Rute.clanci),
+          ),
+          IconButton(
             tooltip: context.t('dash_profil'),
             icon: const Icon(Icons.person_outline_rounded),
             onPressed: () => _otvori(Rute.profil),
