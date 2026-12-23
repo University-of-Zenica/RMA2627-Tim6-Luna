@@ -16,6 +16,7 @@ import '../features/pocetak/splash_ekran.dart';
 import '../features/ovulacija/temperatura_ekran.dart';
 import '../features/ovulacija/temperatura_provider.dart';
 import '../features/pocetak/uvod_ekran.dart';
+import '../features/podsjetnici/podsjetnici_ekran.dart';
 import '../features/postavke/postavke_ekran.dart';
 import '../features/postavke/postavke_teme_ekran.dart';
 import '../features/profil/profil_ekran.dart';
@@ -41,6 +42,7 @@ class Rute {
   static const profil = '/profil';
   static const postavke = '/postavke';
   static const obavijesti = '/obavijesti';
+  static const podsjetnici = '/podsjetnici';
   static const analitika = '/analitika';
   static const simptomi = '/simptomi';
   static const historijaSimptoma = '/historija-simptoma';
@@ -73,6 +75,7 @@ class Rute {
     profil: (_) => const ProfilEkran(),
     postavke: (_) => const PostavkeEkran(),
     obavijesti: (_) => const ObavijestiEkran(),
+    podsjetnici: (_) => const PodsjetniciEkran(),
     analitika: (_) => const AnalitikaEkran(),
     clanci: (_) => const ClanciEkran(),
     simptomi: (kontekst) {

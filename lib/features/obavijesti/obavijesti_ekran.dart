@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../core/rute.dart';
 import '../../core/widgets/luna_app_bar.dart';
 import '../../core/widgets/luna_dugme.dart';
 import '../../core/widgets/luna_kartica.dart';
@@ -33,6 +34,17 @@ class ObavijestiEkran extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
+          LunaKartica(
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(Icons.alarm_rounded, color: sema.primary),
+              title: const Text('Moji podsjetnici'),
+              subtitle: const Text('Terapija, kontracepcija i pregledi'),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => Navigator.pushNamed(context, Rute.podsjetnici),
+            ),
+          ),
+          const SizedBox(height: 24),
           Text('Podsjetnici za ciklus', style: tekstTema.titleMedium),
           const SizedBox(height: 8),
           LunaKartica(
