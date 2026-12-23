@@ -7,6 +7,7 @@ import '../modeli/ovulacijski_test.dart';
 import '../modeli/temperatura.dart';
 import '../../core/utils/predikcija_ciklusa.dart';
 import '../modeli/faza_ciklusa.dart';
+import '../modeli/plodni_prozor.dart';
 
 /// Jedino mjesto u aplikaciji gdje se piše SQL za podatke o ciklusu.
 class CiklusRepozitorij {
@@ -64,6 +65,19 @@ class CiklusRepozitorij {
   Future<List<DnevniUnos>> dohvatiDnevneUnose() async {
     final db = await _bazaPodataka.baza;
     final redovi = await db.query('dnevni_unosi', orderBy: 'datum DESC');
+    return redovi.map(DnevniUnos.izMape).toList();
+  }
+
+    /// Unosi za jedan mjesec, najnoviji prvi.
+  Future<List<DnevniUnos>> dohvatiDnevneUnoseZaMjesec(DateTime mjesec) async {
+    final db = await _bazaPodataka.baza;
+    final prefiks = DatumPomocnik.uTekst(mjesec).substring(0, 7); // "2026-12"
+    final redovi = await db.query(
+      'dnevni_unosi',
+      where: 'datum LIKE ?',
+      whereArgs: ['$prefiks-%'],
+      orderBy: 'datum DESC',
+    );
     return redovi.map(DnevniUnos.izMape).toList();
   }
 
@@ -142,5 +156,15 @@ class CiklusRepozitorij {
   }) async {
     final ciklusi = await dohvatiCikluse();
     return PredikcijaCiklusa.trenutnaFaza(ciklusi, zadanaDuzina: zadanaDuzina);
+  }
+  /// Najbliži plodni prozor (za Adin dashboard), ili null ako nema ciklusa.
+  Future<PlodniProzor?> plodniProzor({
+    int zadanaDuzina = PredikcijaCiklusa.zadanaDuzinaCiklusa,
+  }) async {
+    final ciklusi = await dohvatiCikluse();
+    return PredikcijaCiklusa.sljedeciPlodniProzor(
+      ciklusi,
+      zadanaDuzina: zadanaDuzina,
+    );
   }
 }

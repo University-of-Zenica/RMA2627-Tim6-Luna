@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
+import '../../core/rute.dart';
 import '../../core/theme/luna_boje.dart';
 import '../../core/utils/datum_pomocnik.dart';
 import '../../core/widgets/luna_app_bar.dart';
@@ -57,27 +58,33 @@ class _KalendarEkranState extends State<KalendarEkran> {
     }
   }
 
-  /// Obojeni krug za dane menstruacije (puna boja) i predviđene dane (blijeda).
+  /// Obojeni krug za posebne dane, po prioritetu:
+  /// menstruacija, predviđena menstruacija, ovulacija, plodni dani.
   /// Za ostale dane vraća null, pa kalendar koristi svoj uobičajeni izgled.
   Widget? _celijaDana(KalendarProvider provider, DateTime dan) {
-    final jeMenstruacija = provider.jeDanMenstruacije(dan);
-    final jePredvidjen = provider.jePredvidjenDan(dan);
-    if (!jeMenstruacija && !jePredvidjen) return null;
+    final Color boja;
+    var bijeliTekst = false;
+
+    if (provider.jeDanMenstruacije(dan)) {
+      boja = LunaBoje.menstruacija;
+      bijeliTekst = true;
+    } else if (provider.jePredvidjenDan(dan)) {
+      boja = LunaBoje.predvidjenaMenstruacija;
+    } else if (provider.jeOvulacija(dan)) {
+      boja = LunaBoje.ovulacija;
+    } else if (provider.jePlodanDan(dan)) {
+      boja = LunaBoje.plodniDani;
+    } else {
+      return null;
+    }
 
     return Container(
       margin: const EdgeInsets.all(6),
       alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: jeMenstruacija
-            ? LunaBoje.menstruacija
-            : LunaBoje.predvidjenaMenstruacija,
-        shape: BoxShape.circle,
-      ),
+      decoration: BoxDecoration(color: boja, shape: BoxShape.circle),
       child: Text(
         '${dan.day}',
-        style: TextStyle(
-          color: jeMenstruacija ? Colors.white : LunaBoje.tekst,
-        ),
+        style: TextStyle(color: bijeliTekst ? Colors.white : LunaBoje.tekst),
       ),
     );
   }
@@ -91,10 +98,22 @@ class _KalendarEkranState extends State<KalendarEkran> {
     return '$pocetak – $kraj ($trajanje dana)';
   }
 
+  Widget _stavkaLegende(Color boja, String tekst, TextTheme tekstTema) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(Icons.circle, size: 14, color: boja),
+        const SizedBox(width: 6),
+        Text(tekst, style: tekstTema.bodySmall),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<KalendarProvider>();
     final tekstTema = Theme.of(context).textTheme;
+    final prozor = provider.sljedeciPlodniProzor;
 
     return Scaffold(
       appBar: const LunaAppBar(naslov: 'Kalendar'),
@@ -135,23 +154,11 @@ class _KalendarEkranState extends State<KalendarEkran> {
             spacing: 16,
             runSpacing: 4,
             children: [
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.circle, size: 14, color: LunaBoje.menstruacija),
-                  const SizedBox(width: 6),
-                  Text('Menstruacija', style: tekstTema.bodySmall),
-                ],
-              ),
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.circle,
-                      size: 14, color: LunaBoje.predvidjenaMenstruacija),
-                  const SizedBox(width: 6),
-                  Text('Predviđena menstruacija', style: tekstTema.bodySmall),
-                ],
-              ),
+              _stavkaLegende(LunaBoje.menstruacija, 'Menstruacija', tekstTema),
+              _stavkaLegende(LunaBoje.predvidjenaMenstruacija,
+                  'Predviđena menstruacija', tekstTema),
+              _stavkaLegende(LunaBoje.plodniDani, 'Plodni dani', tekstTema),
+              _stavkaLegende(LunaBoje.ovulacija, 'Ovulacija', tekstTema),
             ],
           ),
           const SizedBox(height: 12),
@@ -171,9 +178,27 @@ class _KalendarEkranState extends State<KalendarEkran> {
                           '${_formatDatuma.format(provider.sljedecaMenstruacija!)}',
                   style: tekstTema.bodyMedium,
                 ),
+                const SizedBox(height: 4),
+                Text(
+                  prozor == null
+                      ? 'Plodni prozor: nema dovoljno podataka'
+                      : 'Plodni prozor (procjena): '
+                          '${_formatDatuma.format(prozor.pocetak)}'
+                          ' – '
+                          '${_formatDatuma.format(prozor.kraj)}',
+                  style: tekstTema.bodyMedium,
+                ),
+                if (prozor != null)
+                  Text(
+                    'Ovulacija (procjena): '
+                    '${_formatDatuma.format(prozor.ovulacija)}',
+                    style: tekstTema.bodyMedium,
+                  ),
                 const SizedBox(height: 8),
                 Text(
-                  'Ovo je procjena na osnovu tvojih prethodnih ciklusa.',
+                  'Ovo je samo procjena na osnovu tvojih prethodnih ciklusa. '
+                  'Stvarna ovulacija može biti drugačija, pa se ne smije '
+                  'koristiti kao kontracepcija ni kao medicinska dijagnoza.',
                   style: tekstTema.bodySmall,
                 ),
               ],
@@ -193,6 +218,25 @@ class _KalendarEkranState extends State<KalendarEkran> {
                 ? Icons.stop_circle_outlined
                 : Icons.water_drop,
             onPressed: () => _naPritisakDugmeta(provider),
+          ),
+          const SizedBox(height: 8),
+          LunaDugme(
+            tekst: 'Unos simptoma',
+            ikona: Icons.edit_note,
+            ispunjeno: false,
+            onPressed: () => Navigator.pushNamed(
+              context,
+              Rute.simptomi,
+              arguments: _odabraniDan,
+            ),
+          ),
+          const SizedBox(height: 8),
+          LunaDugme(
+            tekst: 'Historija simptoma',
+            ikona: Icons.history,
+            ispunjeno: false,
+            onPressed: () =>
+                Navigator.pushNamed(context, Rute.historijaSimptoma),
           ),
           const SizedBox(height: 24),
           Text('Historija ciklusa', style: tekstTema.titleMedium),

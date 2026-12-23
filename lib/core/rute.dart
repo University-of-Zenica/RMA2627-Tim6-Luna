@@ -1,14 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../data/repozitoriji/ciklus_repozitorij.dart';
 import '../features/about/o_aplikaciji_ekran.dart';
+import '../features/analitika/analitika_ekran.dart';
 import '../features/autentifikacija/prijava_ekran.dart';
 import '../features/autentifikacija/registracija_ekran.dart';
+import '../features/clanci/clanci_ekran.dart';
 import '../features/dashboard/pocetna_ekran.dart';
+import '../features/kalendar/kalendar_ekran.dart';
+import '../features/kalendar/kalendar_provider.dart';
 import '../features/obavijesti/obavijesti_ekran.dart';
 import '../features/pocetak/dobrodoslica_ekran.dart';
 import '../features/pocetak/splash_ekran.dart';
 import '../features/pocetak/uvod_ekran.dart';
+import '../features/postavke/postavke_ekran.dart';
 import '../features/postavke/postavke_teme_ekran.dart';
 import '../features/profil/profil_ekran.dart';
+import '../features/simptomi/historija_simptoma_ekran.dart';
+import '../features/simptomi/historija_simptoma_provider.dart';
+import '../features/simptomi/simptomi_ekran.dart';
+import '../features/simptomi/simptomi_provider.dart';
 import 'widgets/luna_app_bar.dart';
 import '../features/postavke/postavke_ekran.dart';
 import 'package:provider/provider.dart';
@@ -35,6 +46,9 @@ class Rute {
   static const postavke = '/postavke';
   static const obavijesti = '/obavijesti';
   static const analitika = '/analitika';
+  static const simptomi = '/simptomi';
+  static const historijaSimptoma = '/historija-simptoma';
+  static const clanci = '/clanci';
   static const izvjestaj = '/izvjestaj';
 
   static final Map<String, WidgetBuilder> mapa = {
@@ -54,6 +68,19 @@ class Rute {
     postavke: (_) => const PostavkeEkran(),
     obavijesti: (_) => const ObavijestiEkran(),
     analitika: (_) => const AnalitikaEkran(),
+    clanci: (_) => const ClanciEkran(),
+    simptomi: (kontekst) {
+      final datum = ModalRoute.of(kontekst)!.settings.arguments as DateTime;
+      return ChangeNotifierProvider(
+        create: (_) => SimptomiProvider(CiklusRepozitorij(), datum)..ucitaj(),
+        child: const SimptomiEkran(),
+      );
+    },
+    historijaSimptoma: (_) => ChangeNotifierProvider(
+          create: (_) =>
+              HistorijaSimptomaProvider(CiklusRepozitorij())..ucitaj(),
+          child: const HistorijaSimptomaEkran(),
+        ),
     izvjestaj: (_) => const IzvjestajEkran(),
   };
 }

@@ -120,6 +120,42 @@ void main() {
     });
   });
 
+  group('plodniProzori', () {
+    final jedan = [_ciklus(DateTime(2026, 12, 1))];
+
+    test('bez ciklusa vraća praznu listu', () {
+      expect(PredikcijaCiklusa.plodniProzori([]), isEmpty);
+    });
+
+    test('ovulacija 14 dana prije sljedeće menstruacije', () {
+      final prozor = PredikcijaCiklusa.plodniProzori(jedan).first;
+      expect(prozor.ovulacija, DateTime(2026, 12, 15));
+    });
+
+    test('prozor je od -5 do +1 dan oko ovulacije', () {
+      final prozor = PredikcijaCiklusa.plodniProzori(jedan).first;
+      expect(prozor.pocetak, DateTime(2026, 12, 10));
+      expect(prozor.kraj, DateTime(2026, 12, 16));
+      expect(prozor.sadrzi(DateTime(2026, 12, 9)), isFalse);
+      expect(prozor.sadrzi(DateTime(2026, 12, 10)), isTrue);
+      expect(prozor.sadrzi(DateTime(2026, 12, 16)), isTrue);
+      expect(prozor.sadrzi(DateTime(2026, 12, 17)), isFalse);
+    });
+
+    test('drugi ciklus je pomaknut za dužinu ciklusa', () {
+      final prozori = PredikcijaCiklusa.plodniProzori(jedan);
+      expect(prozori[1].ovulacija, DateTime(2027, 1, 12));
+    });
+
+    test('sljedeciPlodniProzor preskače prozor koji je prošao', () {
+      final prozor = PredikcijaCiklusa.sljedeciPlodniProzor(
+        jedan,
+        danas: DateTime(2026, 12, 20),
+      );
+      expect(prozor!.ovulacija, DateTime(2027, 1, 12));
+    });
+  });
+
   group('DatumPomocnik', () {
     test('razlikaUDanima je tačna i preko promjene ljetnog vremena', () {
       expect(
