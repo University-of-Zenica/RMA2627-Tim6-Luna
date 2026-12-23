@@ -5,6 +5,7 @@ import '../features/about/o_aplikaciji_ekran.dart';
 import '../features/analitika/analitika_ekran.dart';
 import '../features/autentifikacija/prijava_ekran.dart';
 import '../features/autentifikacija/registracija_ekran.dart';
+import '../features/clanci/clanci_ekran.dart';
 import '../features/dashboard/pocetna_ekran.dart';
 import '../features/kalendar/kalendar_ekran.dart';
 import '../features/kalendar/kalendar_provider.dart';
@@ -39,6 +40,7 @@ class Rute {
   static const analitika = '/analitika';
   static const simptomi = '/simptomi';
   static const historijaSimptoma = '/historija-simptoma';
+  static const clanci = '/clanci';
 
   static final Map<String, WidgetBuilder> mapa = {
     splash: (_) => const SplashEkran(),
@@ -57,6 +59,7 @@ class Rute {
     postavke: (_) => const PostavkeEkran(),
     obavijesti: (_) => const ObavijestiEkran(),
     analitika: (_) => const AnalitikaEkran(),
+    clanci: (_) => const ClanciEkran(),
     simptomi: (kontekst) {
       final datum = ModalRoute.of(kontekst)!.settings.arguments as DateTime;
       return ChangeNotifierProvider(
