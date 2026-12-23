@@ -109,6 +109,21 @@ class Prevodi {
           'Za analizu su potrebna bar dva zabilježena početka menstruacije. Unesi ih u kalendaru.',
       'an_procjena':
           'Ovo su statistike tvojih unosa i nisu medicinska dijagnoza.',
+          // PDF izvještaj
+      'iz_naslov': 'PDF izvještaj',
+      'iz_opis':
+          'Izvještaj sadrži sažetak tvojih ciklusa, procjenu sljedeće menstruacije i historiju ciklusa. Možeš ga pokazati ginekologu.',
+      'iz_jezik': 'Izvještaj je uvijek na bosanskom jeziku.',
+      'iz_pregled': 'Pregled i štampa',
+      'iz_podijeli': 'Podijeli ili sačuvaj',
+      'iz_prazno': 'Za izvještaj je potreban bar jedan zabilježen ciklus.',
+      'iz_greska': 'Izvještaj nije moguće napraviti. Pokušaj ponovo.',
+              // Članci
+      'cl_naslov': 'Savjeti i članci',
+      'cl_sve': 'Sve',
+      'cl_prazno': 'Nema članaka za odabranu fazu.',
+      'cl_min': 'min čitanja',
+      'cl_offline': 'Nema veze sa serverom. Prikazani su sačuvani članci.',
     },
     'en': {
       // General
@@ -209,6 +224,22 @@ class Prevodi {
           'At least two logged period starts are needed for analysis. Add them in the calendar.',
       'an_procjena':
           'These are statistics of your entries and not a medical diagnosis.',
+                // PDF report
+      'iz_naslov': 'PDF report',
+      'iz_opis':
+          'The report contains a summary of your cycles, an estimate of your next period and your cycle history. You can show it to your gynecologist.',
+      'iz_jezik': 'The report is always in Bosnian.',
+      'iz_pregled': 'Preview and print',
+      'iz_podijeli': 'Share or save',
+      'iz_prazno': 'At least one logged cycle is needed for the report.',
+      'iz_greska': 'The report could not be created. Please try again.',
+          // Articles
+      'cl_naslov': 'Tips and articles',
+      'cl_sve': 'All',
+      'cl_prazno': 'No articles for the selected phase.',
+      'cl_min': 'min read',
+      'cl_offline': 'No connection to the server. Showing saved articles.',
+      
     },
   };
 }
