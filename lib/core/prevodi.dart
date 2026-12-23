@@ -118,6 +118,12 @@ class Prevodi {
       'iz_podijeli': 'Podijeli ili sačuvaj',
       'iz_prazno': 'Za izvještaj je potreban bar jedan zabilježen ciklus.',
       'iz_greska': 'Izvještaj nije moguće napraviti. Pokušaj ponovo.',
+              // Članci
+      'cl_naslov': 'Savjeti i članci',
+      'cl_sve': 'Sve',
+      'cl_prazno': 'Nema članaka za odabranu fazu.',
+      'cl_min': 'min čitanja',
+      'cl_offline': 'Nema veze sa serverom. Prikazani su sačuvani članci.',
     },
     'en': {
       // General
@@ -227,6 +233,13 @@ class Prevodi {
       'iz_podijeli': 'Share or save',
       'iz_prazno': 'At least one logged cycle is needed for the report.',
       'iz_greska': 'The report could not be created. Please try again.',
+          // Articles
+      'cl_naslov': 'Tips and articles',
+      'cl_sve': 'All',
+      'cl_prazno': 'No articles for the selected phase.',
+      'cl_min': 'min read',
+      'cl_offline': 'No connection to the server. Showing saved articles.',
+      
     },
   };
 }
