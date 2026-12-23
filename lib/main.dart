@@ -7,6 +7,7 @@ import 'core/theme/theme_provider.dart';
 import 'data/baza/baza_podataka.dart';
 import 'features/autentifikacija/auth_provider.dart';
 import 'features/obavijesti/obavijesti_provider.dart';
+import 'features/podsjetnici/podsjetnici_provider.dart';
 import 'features/profil/profil_provider.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'features/clanci/clanci_provider.dart';
@@ -31,6 +32,9 @@ Future<void> main() async {
   final obavijestiProvider = ObavijestiProvider();
   await obavijestiProvider.ucitajPostavke();
 
+  final podsjetniciProvider = PodsjetniciProvider();
+  await podsjetniciProvider.ucitaj();
+
   final clanciProvider = ClanciProvider();
   clanciProvider.ucitaj(); // bez await, da pokretanje ne čeka server
 
@@ -42,6 +46,7 @@ Future<void> main() async {
         ChangeNotifierProvider.value(value: authProvider),
         ChangeNotifierProvider.value(value: profilProvider),
         ChangeNotifierProvider.value(value: obavijestiProvider),
+        ChangeNotifierProvider.value(value: podsjetniciProvider),
         ChangeNotifierProvider.value(value: clanciProvider),
       ],
       child: const LunaAplikacija(),
