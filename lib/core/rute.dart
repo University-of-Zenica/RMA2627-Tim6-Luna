@@ -7,6 +7,7 @@ import '../features/autentifikacija/prijava_ekran.dart';
 import '../features/autentifikacija/registracija_ekran.dart';
 import '../features/clanci/clanci_ekran.dart';
 import '../features/dashboard/pocetna_ekran.dart';
+import '../features/izvjestaj/izvjestaj_ekran.dart';
 import '../features/kalendar/kalendar_ekran.dart';
 import '../features/kalendar/kalendar_provider.dart';
 import '../features/obavijesti/obavijesti_ekran.dart';
@@ -16,18 +17,11 @@ import '../features/pocetak/uvod_ekran.dart';
 import '../features/postavke/postavke_ekran.dart';
 import '../features/postavke/postavke_teme_ekran.dart';
 import '../features/profil/profil_ekran.dart';
+import '../features/profil/profil_provider.dart';
 import '../features/simptomi/historija_simptoma_ekran.dart';
 import '../features/simptomi/historija_simptoma_provider.dart';
 import '../features/simptomi/simptomi_ekran.dart';
 import '../features/simptomi/simptomi_provider.dart';
-import 'widgets/luna_app_bar.dart';
-import '../features/postavke/postavke_ekran.dart';
-import 'package:provider/provider.dart';
-import '../data/repozitoriji/ciklus_repozitorij.dart';
-import '../features/kalendar/kalendar_ekran.dart';
-import '../features/kalendar/kalendar_provider.dart';
-import '../features/analitika/analitika_ekran.dart';
-import '../features/izvjestaj/izvjestaj_ekran.dart';
 
 /// Nazivi ruta i mapa ruta. Alma i Hana se dodaju ovdje.
 class Rute {
@@ -60,10 +54,19 @@ class Rute {
     pocetna: (_) => const PocetnaEkran(),
     postavkeTeme: (_) => const PostavkeTemeEkran(),
     oAplikaciji: (_) => const OAplikacijiEkran(),
-    kalendar: (_) => ChangeNotifierProvider(
-          create: (_) => KalendarProvider(CiklusRepozitorij())..ucitaj(),
-          child: const KalendarEkran(),
-        ),
+    kalendar: (kontekst) {
+      // Zadane vrijednosti dolaze iz profila, pa kalendar i dashboard
+      // računaju s istom dužinom ciklusa.
+      final profil = kontekst.read<ProfilProvider>();
+      return ChangeNotifierProvider(
+        create: (_) => KalendarProvider(
+          CiklusRepozitorij(),
+          zadanaDuzinaCiklusa: profil.duzinaCiklusa,
+          zadanoTrajanjeMenstruacije: profil.trajanjeMenstruacije,
+        )..ucitaj(),
+        child: const KalendarEkran(),
+      );
+    },
     profil: (_) => const ProfilEkran(),
     postavke: (_) => const PostavkeEkran(),
     obavijesti: (_) => const ObavijestiEkran(),
