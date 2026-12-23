@@ -238,6 +238,17 @@ class _KalendarEkranState extends State<KalendarEkran> {
             onPressed: () =>
                 Navigator.pushNamed(context, Rute.historijaSimptoma),
           ),
+                    const SizedBox(height: 8),
+          LunaDugme(
+            tekst: 'Temperatura i testovi',
+            ikona: Icons.thermostat,
+            ispunjeno: false,
+            onPressed: () => Navigator.pushNamed(
+              context,
+              Rute.temperatura,
+              arguments: _odabraniDan,
+            ),
+          ),
           const SizedBox(height: 24),
           Text('Historija ciklusa', style: tekstTema.titleMedium),
           const SizedBox(height: 8),

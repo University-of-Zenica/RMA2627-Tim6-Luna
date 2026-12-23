@@ -13,6 +13,8 @@ import '../features/kalendar/kalendar_provider.dart';
 import '../features/obavijesti/obavijesti_ekran.dart';
 import '../features/pocetak/dobrodoslica_ekran.dart';
 import '../features/pocetak/splash_ekran.dart';
+import '../features/ovulacija/temperatura_ekran.dart';
+import '../features/ovulacija/temperatura_provider.dart';
 import '../features/pocetak/uvod_ekran.dart';
 import '../features/postavke/postavke_ekran.dart';
 import '../features/postavke/postavke_teme_ekran.dart';
@@ -44,6 +46,7 @@ class Rute {
   static const historijaSimptoma = '/historija-simptoma';
   static const clanci = '/clanci';
   static const izvjestaj = '/izvjestaj';
+  static const temperatura = '/temperatura';
 
   static final Map<String, WidgetBuilder> mapa = {
     splash: (_) => const SplashEkran(),
@@ -84,6 +87,13 @@ class Rute {
               HistorijaSimptomaProvider(CiklusRepozitorij())..ucitaj(),
           child: const HistorijaSimptomaEkran(),
         ),
+    temperatura: (kontekst) {
+      final datum = ModalRoute.of(kontekst)!.settings.arguments as DateTime;
+      return ChangeNotifierProvider(
+        create: (_) => TemperaturaProvider(CiklusRepozitorij(), datum)..ucitaj(),
+        child: const TemperaturaEkran(),
+      );
+    },
     izvjestaj: (_) => const IzvjestajEkran(),
   };
 }
