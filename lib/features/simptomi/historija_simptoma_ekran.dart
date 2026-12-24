@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import '../../core/postavke_provider.dart';
+import '../../core/prevodi.dart';
 import '../../core/rute.dart';
 import '../../core/widgets/luna_app_bar.dart';
 import '../../core/widgets/luna_kartica.dart';
@@ -10,13 +12,14 @@ import 'historija_simptoma_provider.dart';
 class HistorijaSimptomaEkran extends StatelessWidget {
   const HistorijaSimptomaEkran({super.key});
 
-  String _sazetak(DnevniUnos unos) {
+  String _sazetak(BuildContext context, DnevniUnos unos) {
     final dijelovi = <String>[
-      if (unos.bol != null) 'Bol ${unos.bol}',
-      if (unos.grcevi != null) 'Grčevi ${unos.grcevi}',
-      if (unos.pms != null) 'PMS ${unos.pms}',
-      if (unos.energija != null) 'Energija ${unos.energija}',
-      if (unos.san != null) 'San ${unos.san} h',
+      if (unos.bol != null) '${context.t('simp_bol')} ${unos.bol}',
+      if (unos.grcevi != null) '${context.t('simp_grcevi')} ${unos.grcevi}',
+      if (unos.pms != null) '${context.t('simp_pms')} ${unos.pms}',
+      if (unos.energija != null)
+        '${context.t('simp_energija')} ${unos.energija}',
+      if (unos.san != null) '${context.t('simp_san')} ${unos.san} h',
     ];
     return dijelovi.join(' · ');
   }
@@ -29,19 +32,25 @@ class HistorijaSimptomaEkran extends StatelessWidget {
 
   Future<void> _potvrdiBrisanje(BuildContext context, DnevniUnos unos) async {
     final provider = context.read<HistorijaSimptomaProvider>();
+    final jezik = context.read<PostavkeProvider>().jezik;
+    final naslov = Prevodi.dohvati(jezik, 'hist_brisanje_naslov');
+    final opis = Prevodi.dohvati(jezik, 'hist_brisanje_opis');
+    final odustani = Prevodi.dohvati(jezik, 'hist_odustani');
+    final obrisi = Prevodi.dohvati(jezik, 'hist_obrisi');
+
     final potvrda = await showDialog<bool>(
       context: context,
       builder: (kontekst) => AlertDialog(
-        title: const Text('Brisanje unosa'),
-        content: const Text('Da li sigurno želiš obrisati ovaj unos?'),
+        title: Text(naslov),
+        content: Text(opis),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(kontekst, false),
-            child: const Text('Odustani'),
+            child: Text(odustani),
           ),
           TextButton(
             onPressed: () => Navigator.pop(kontekst, true),
-            child: const Text('Obriši'),
+            child: Text(obrisi),
           ),
         ],
       ),
@@ -52,12 +61,13 @@ class HistorijaSimptomaEkran extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<HistorijaSimptomaProvider>();
+    final jezik = context.watch<PostavkeProvider>().jezik;
     final tekstTema = Theme.of(context).textTheme;
-    final formatMjeseca = DateFormat('MMMM yyyy', 'bs');
-    final formatDana = DateFormat('EEEE, d. MMM', 'bs');
+    final formatMjeseca = DateFormat('MMMM yyyy', jezik.kod);
+    final formatDana = DateFormat('EEEE, d. MMM', jezik.kod);
 
     return Scaffold(
-      appBar: const LunaAppBar(naslov: 'Historija simptoma'),
+      appBar: LunaAppBar(naslov: context.t('hist_naslov')),
       body: Column(
         children: [
           Padding(
@@ -66,7 +76,7 @@ class HistorijaSimptomaEkran extends StatelessWidget {
               children: [
                 IconButton(
                   icon: const Icon(Icons.chevron_left),
-                  tooltip: 'Prethodni mjesec',
+                  tooltip: context.t('hist_prethodni_mjesec'),
                   onPressed: provider.prethodniMjesec,
                 ),
                 Expanded(
@@ -78,7 +88,7 @@ class HistorijaSimptomaEkran extends StatelessWidget {
                 ),
                 IconButton(
                   icon: const Icon(Icons.chevron_right),
-                  tooltip: 'Sljedeći mjesec',
+                  tooltip: context.t('hist_sljedeci_mjesec'),
                   onPressed:
                       provider.jeTekuciMjesec ? null : provider.sljedeciMjesec,
                 ),
@@ -91,7 +101,7 @@ class HistorijaSimptomaEkran extends StatelessWidget {
                 : provider.unosi.isEmpty
                     ? Center(
                         child: Text(
-                          'Nema unosa za ovaj mjesec.',
+                          context.t('hist_prazno'),
                           style: tekstTema.bodyMedium,
                         ),
                       )
@@ -118,11 +128,11 @@ class HistorijaSimptomaEkran extends StatelessWidget {
                                         ),
                                         if (unos.raspolozenje != null)
                                           Text(
-                                            'Raspoloženje: ${unos.raspolozenje}',
+                                            '${context.t('simp_raspolozenje')}: ${unos.raspolozenje}',
                                             style: tekstTema.bodyMedium,
                                           ),
                                         Text(
-                                          _sazetak(unos),
+                                          _sazetak(context, unos),
                                           style: tekstTema.bodySmall,
                                         ),
                                         if (unos.biljeska != null)
@@ -137,7 +147,7 @@ class HistorijaSimptomaEkran extends StatelessWidget {
                                   ),
                                   IconButton(
                                     icon: const Icon(Icons.delete_outline),
-                                    tooltip: 'Obriši',
+                                    tooltip: context.t('hist_obrisi'),
                                     onPressed: () =>
                                         _potvrdiBrisanje(context, unos),
                                   ),

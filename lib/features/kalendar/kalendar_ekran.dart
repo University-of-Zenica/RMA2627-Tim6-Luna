@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
+import '../../core/postavke_provider.dart';
+import '../../core/prevodi.dart';
 import '../../core/rute.dart';
 import '../../core/theme/luna_boje.dart';
 import '../../core/utils/datum_pomocnik.dart';
@@ -19,8 +21,6 @@ class KalendarEkran extends StatefulWidget {
 }
 
 class _KalendarEkranState extends State<KalendarEkran> {
-  final DateFormat _formatDatuma = DateFormat('d. MMM yyyy', 'bs');
-
   DateTime _fokusiraniDan = DateTime.now();
   DateTime _odabraniDan = DatumPomocnik.samoDatum(DateTime.now());
 
@@ -35,19 +35,25 @@ class _KalendarEkranState extends State<KalendarEkran> {
   }
 
   Future<void> _potvrdiBrisanje(Ciklus ciklus) async {
+    final jezik = context.read<PostavkeProvider>().jezik;
+    final naslov = Prevodi.dohvati(jezik, 'kal_brisanje_naslov');
+    final opis = Prevodi.dohvati(jezik, 'kal_brisanje_opis');
+    final odustani = Prevodi.dohvati(jezik, 'kal_odustani');
+    final obrisi = Prevodi.dohvati(jezik, 'kal_obrisi');
+
     final potvrda = await showDialog<bool>(
       context: context,
       builder: (kontekst) => AlertDialog(
-        title: const Text('Brisanje ciklusa'),
-        content: const Text('Da li sigurno želiš obrisati ovaj ciklus?'),
+        title: Text(naslov),
+        content: Text(opis),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(kontekst, false),
-            child: const Text('Odustani'),
+            child: Text(odustani),
           ),
           TextButton(
             onPressed: () => Navigator.pop(kontekst, true),
-            child: const Text('Obriši'),
+            child: Text(obrisi),
           ),
         ],
       ),
@@ -89,13 +95,17 @@ class _KalendarEkranState extends State<KalendarEkran> {
     );
   }
 
-  String _opisCiklusa(Ciklus ciklus) {
-    final pocetak = _formatDatuma.format(ciklus.pocetak);
-    if (ciklus.kraj == null) return '$pocetak – u toku';
-    final kraj = _formatDatuma.format(ciklus.kraj!);
+  String _opisCiklusa(
+    BuildContext context,
+    Ciklus ciklus,
+    DateFormat formatDatuma,
+  ) {
+    final pocetak = formatDatuma.format(ciklus.pocetak);
+    if (ciklus.kraj == null) return '$pocetak – ${context.t('kal_u_toku')}';
+    final kraj = formatDatuma.format(ciklus.kraj!);
     final trajanje =
         DatumPomocnik.razlikaUDanima(ciklus.pocetak, ciklus.kraj!) + 1;
-    return '$pocetak – $kraj ($trajanje dana)';
+    return '$pocetak – $kraj ($trajanje ${context.t('kal_dana')})';
   }
 
   Widget _stavkaLegende(Color boja, String tekst, TextTheme tekstTema) {
@@ -112,23 +122,27 @@ class _KalendarEkranState extends State<KalendarEkran> {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<KalendarProvider>();
+    final jezik = context.watch<PostavkeProvider>().jezik;
+    final formatDatuma = DateFormat('d. MMM yyyy', jezik.kod);
     final tekstTema = Theme.of(context).textTheme;
     final prozor = provider.sljedeciPlodniProzor;
 
     return Scaffold(
-      appBar: const LunaAppBar(naslov: 'Kalendar'),
+      appBar: LunaAppBar(naslov: context.t('kal_naslov')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           LunaKartica(
             padding: const EdgeInsets.all(8),
             child: TableCalendar(
-              locale: 'bs',
+              locale: jezik.kod,
               firstDay: DateTime.utc(2020, 1, 1),
               lastDay: DateTime.utc(2100, 12, 31),
               focusedDay: _fokusiraniDan,
               startingDayOfWeek: StartingDayOfWeek.monday,
-              availableCalendarFormats: const {CalendarFormat.month: 'Mjesec'},
+              availableCalendarFormats: {
+                CalendarFormat.month: context.t('kal_mjesec'),
+              },
               headerStyle: const HeaderStyle(
                 formatButtonVisible: false,
                 titleCentered: true,
@@ -154,11 +168,26 @@ class _KalendarEkranState extends State<KalendarEkran> {
             spacing: 16,
             runSpacing: 4,
             children: [
-              _stavkaLegende(LunaBoje.menstruacija, 'Menstruacija', tekstTema),
-              _stavkaLegende(LunaBoje.predvidjenaMenstruacija,
-                  'Predviđena menstruacija', tekstTema),
-              _stavkaLegende(LunaBoje.plodniDani, 'Plodni dani', tekstTema),
-              _stavkaLegende(LunaBoje.ovulacija, 'Ovulacija', tekstTema),
+              _stavkaLegende(
+                LunaBoje.menstruacija,
+                context.t('kal_menstruacija'),
+                tekstTema,
+              ),
+              _stavkaLegende(
+                LunaBoje.predvidjenaMenstruacija,
+                context.t('kal_predvidjena'),
+                tekstTema,
+              ),
+              _stavkaLegende(
+                LunaBoje.plodniDani,
+                context.t('kal_plodni_dani'),
+                tekstTema,
+              ),
+              _stavkaLegende(
+                LunaBoje.ovulacija,
+                context.t('kal_ovulacija'),
+                tekstTema,
+              ),
             ],
           ),
           const SizedBox(height: 12),
@@ -167,38 +196,37 @@ class _KalendarEkranState extends State<KalendarEkran> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Trenutna faza: ${provider.faza?.naziv ?? 'nema dovoljno podataka'}',
+                  '${context.t('kal_trenutna_faza')}: '
+                  '${provider.faza != null ? context.t('faza_${provider.faza!.name}') : context.t('kal_nema_podataka')}',
                   style: tekstTema.bodyMedium,
                 ),
                 const SizedBox(height: 4),
                 Text(
                   provider.sljedecaMenstruacija == null
-                      ? 'Sljedeća menstruacija: nema dovoljno podataka'
-                      : 'Sljedeća menstruacija (procjena): '
-                          '${_formatDatuma.format(provider.sljedecaMenstruacija!)}',
+                      ? context.t('kal_sljedeca_nema')
+                      : '${context.t('kal_sljedeca_procjena')}: '
+                          '${formatDatuma.format(provider.sljedecaMenstruacija!)}',
                   style: tekstTema.bodyMedium,
                 ),
                 const SizedBox(height: 4),
                 Text(
                   prozor == null
-                      ? 'Plodni prozor: nema dovoljno podataka'
-                      : 'Plodni prozor (procjena): '
-                          '${_formatDatuma.format(prozor.pocetak)}'
+                      ? context.t('kal_plodni_nema')
+                      : '${context.t('kal_plodni_procjena')}: '
+                          '${formatDatuma.format(prozor.pocetak)}'
                           ' – '
-                          '${_formatDatuma.format(prozor.kraj)}',
+                          '${formatDatuma.format(prozor.kraj)}',
                   style: tekstTema.bodyMedium,
                 ),
                 if (prozor != null)
                   Text(
-                    'Ovulacija (procjena): '
-                    '${_formatDatuma.format(prozor.ovulacija)}',
+                    '${context.t('kal_ovulacija_procjena')}: '
+                    '${formatDatuma.format(prozor.ovulacija)}',
                     style: tekstTema.bodyMedium,
                   ),
                 const SizedBox(height: 8),
                 Text(
-                  'Ovo je samo procjena na osnovu tvojih prethodnih ciklusa. '
-                  'Stvarna ovulacija može biti drugačija, pa se ne smije '
-                  'koristiti kao kontracepcija ni kao medicinska dijagnoza.',
+                  context.t('kal_napomena'),
                   style: tekstTema.bodySmall,
                 ),
               ],
@@ -206,14 +234,14 @@ class _KalendarEkranState extends State<KalendarEkran> {
           ),
           const SizedBox(height: 16),
           Text(
-            'Odabrani dan: ${_formatDatuma.format(_odabraniDan)}',
+            '${context.t('kal_odabrani_dan')}: ${formatDatuma.format(_odabraniDan)}',
             style: tekstTema.bodyMedium,
           ),
           const SizedBox(height: 8),
           LunaDugme(
             tekst: provider.imaCiklusUToku
-                ? 'Kraj menstruacije'
-                : 'Početak menstruacije',
+                ? context.t('kal_kraj_menstruacije')
+                : context.t('kal_pocetak_menstruacije'),
             ikona: provider.imaCiklusUToku
                 ? Icons.stop_circle_outlined
                 : Icons.water_drop,
@@ -221,7 +249,7 @@ class _KalendarEkranState extends State<KalendarEkran> {
           ),
           const SizedBox(height: 8),
           LunaDugme(
-            tekst: 'Unos simptoma',
+            tekst: context.t('kal_unos_simptoma'),
             ikona: Icons.edit_note,
             ispunjeno: false,
             onPressed: () => Navigator.pushNamed(
@@ -232,7 +260,7 @@ class _KalendarEkranState extends State<KalendarEkran> {
           ),
           const SizedBox(height: 8),
           LunaDugme(
-            tekst: 'Historija simptoma',
+            tekst: context.t('kal_historija_simptoma'),
             ikona: Icons.history,
             ispunjeno: false,
             onPressed: () =>
@@ -250,10 +278,16 @@ class _KalendarEkranState extends State<KalendarEkran> {
             ),
           ),
           const SizedBox(height: 24),
-          Text('Historija ciklusa', style: tekstTema.titleMedium),
+          Text(
+            context.t('kal_historija_ciklusa'),
+            style: tekstTema.titleMedium,
+          ),
           const SizedBox(height: 8),
           if (provider.ciklusi.isEmpty)
-            Text('Još nema zabilježenih ciklusa.', style: tekstTema.bodyMedium)
+            Text(
+              context.t('kal_nema_ciklusa'),
+              style: tekstTema.bodyMedium,
+            )
           else
             for (final ciklus in provider.ciklusi)
               Padding(
@@ -264,13 +298,13 @@ class _KalendarEkranState extends State<KalendarEkran> {
                     children: [
                       Expanded(
                         child: Text(
-                          _opisCiklusa(ciklus),
+                          _opisCiklusa(context, ciklus, formatDatuma),
                           style: tekstTema.bodyMedium,
                         ),
                       ),
                       IconButton(
                         icon: const Icon(Icons.delete_outline),
-                        tooltip: 'Obriši',
+                        tooltip: context.t('kal_obrisi'),
                         onPressed: () => _potvrdiBrisanje(ciklus),
                       ),
                     ],

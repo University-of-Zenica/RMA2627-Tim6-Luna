@@ -190,18 +190,18 @@ class _PocetnaEkranState extends State<PocetnaEkran> {
                     ),
                     const SizedBox(height: 24),
                     LunaDugme(
-                      tekst: context.t('odjavi_se'),
-                      ispunjeno: false,
-                      onPressed: () async {
-                        await context.read<AuthProvider>().odjavi();
-                        if (!context.mounted) return;
-                        Navigator.pushNamedAndRemoveUntil(
-                          context,
-                          Rute.dobrodoslica,
-                          (_) => false,
-                        );
-                      },
-                    ),
+  tekst: context.t('odjavi_se'),
+  ispunjeno: true,
+  onPressed: () async {
+    await context.read<AuthProvider>().odjavi();
+    if (!context.mounted) return;
+    Navigator.pushNamedAndRemoveUntil(
+      context,
+      Rute.dobrodoslica,
+      (_) => false,
+    );
+  },
+),
                   ],
                 ),
               ),

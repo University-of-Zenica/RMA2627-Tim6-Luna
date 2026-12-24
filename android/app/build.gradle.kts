@@ -6,8 +6,8 @@ plugins {
 
 android {
     namespace = "ba.unze.luna"
-    compileSdk = flutter.compileSdkVersion
-    ndkVersion = "30.0.16248370"
+    compileSdk = 37
+    ndkVersion = flutter.ndkVersion
 
     compileOptions {
         isCoreLibraryDesugaringEnabled = true
