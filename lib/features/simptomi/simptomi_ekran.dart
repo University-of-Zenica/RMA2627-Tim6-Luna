@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import '../../core/postavke_provider.dart';
+import '../../core/prevodi.dart';
 import '../../core/widgets/luna_app_bar.dart';
 import '../../core/widgets/luna_dugme.dart';
 import '../../core/widgets/luna_kartica.dart';
@@ -23,11 +25,11 @@ class _SimptomiEkranState extends State<SimptomiEkran> {
     super.dispose();
   }
 
-  Future<void> _spremi(SimptomiProvider provider) async {
+  Future<void> _spremi(SimptomiProvider provider, String porukaSpremljeno) async {
     await provider.spremi();
     if (!mounted) return;
     ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text('Unos je spremljen.')));
+        .showSnackBar(SnackBar(content: Text(porukaSpremljeno)));
     Navigator.pop(context, true);
   }
 
@@ -66,8 +68,10 @@ class _SimptomiEkranState extends State<SimptomiEkran> {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<SimptomiProvider>();
+    final jezik = context.watch<PostavkeProvider>().jezik;
     final tekstTema = Theme.of(context).textTheme;
-    final formatDatuma = DateFormat('d. MMMM yyyy', 'bs');
+    final formatDatuma = DateFormat('d. MMMM yyyy', jezik.kod);
+    final porukaSpremljeno = context.t('simp_spremljeno');
 
     // Tekst bilješke punimo jednom, kad se učita postojeći unos.
     if (!provider.ucitava && !_biljeskaPopunjena) {
@@ -76,7 +80,7 @@ class _SimptomiEkranState extends State<SimptomiEkran> {
     }
 
     return Scaffold(
-      appBar: const LunaAppBar(naslov: 'Unos simptoma'),
+      appBar: LunaAppBar(naslov: context.t('simp_naslov')),
       body: provider.ucitava
           ? const Center(child: CircularProgressIndicator())
           : ListView(
@@ -87,44 +91,47 @@ class _SimptomiEkranState extends State<SimptomiEkran> {
                   style: tekstTema.titleLarge,
                 ),
                 if (provider.jeIzmjena)
-                  Text('Uređuješ postojeći unos.', style: tekstTema.bodySmall),
+                  Text(context.t('simp_uredujes'), style: tekstTema.bodySmall),
                 const SizedBox(height: 12),
                 LunaKartica(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Kako se osjećaš', style: tekstTema.titleMedium),
+                      Text(
+                        context.t('simp_kako_se_osjecas'),
+                        style: tekstTema.titleMedium,
+                      ),
                       const SizedBox(height: 8),
                       _slider(
-                        naslov: 'Bol',
+                        naslov: context.t('simp_bol'),
                         vrijednost: provider.bol,
                         max: 10,
                         podjela: 10,
                         naPromjeni: provider.postaviBol,
                       ),
                       _slider(
-                        naslov: 'Grčevi',
+                        naslov: context.t('simp_grcevi'),
                         vrijednost: provider.grcevi,
                         max: 10,
                         podjela: 10,
                         naPromjeni: provider.postaviGrceve,
                       ),
                       _slider(
-                        naslov: 'PMS',
+                        naslov: context.t('simp_pms'),
                         vrijednost: provider.pms,
                         max: 10,
                         podjela: 10,
                         naPromjeni: provider.postaviPms,
                       ),
                       _slider(
-                        naslov: 'Energija',
+                        naslov: context.t('simp_energija'),
                         vrijednost: provider.energija,
                         max: 10,
                         podjela: 10,
                         naPromjeni: provider.postaviEnergiju,
                       ),
                       _slider(
-                        naslov: 'San',
+                        naslov: context.t('simp_san'),
                         vrijednost: provider.san,
                         max: 12,
                         podjela: 24,
@@ -139,7 +146,10 @@ class _SimptomiEkranState extends State<SimptomiEkran> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Raspoloženje', style: tekstTema.titleMedium),
+                      Text(
+                        context.t('simp_raspolozenje'),
+                        style: tekstTema.titleMedium,
+                      ),
                       const SizedBox(height: 8),
                       Wrap(
                         spacing: 8,
@@ -161,14 +171,17 @@ class _SimptomiEkranState extends State<SimptomiEkran> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Bilješka', style: tekstTema.titleMedium),
+                      Text(
+                        context.t('simp_biljeska'),
+                        style: tekstTema.titleMedium,
+                      ),
                       const SizedBox(height: 8),
                       TextField(
                         controller: _biljeskaKontroler,
                         maxLines: 4,
                         onChanged: provider.postaviBiljesku,
                         decoration: InputDecoration(
-                          hintText: 'Npr. glavobolja, umor, žudnja za slatkim...',
+                          hintText: context.t('simp_biljeska_hint'),
                           filled: true,
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(16),
@@ -181,10 +194,10 @@ class _SimptomiEkranState extends State<SimptomiEkran> {
                 ),
                 const SizedBox(height: 16),
                 LunaDugme(
-                  tekst: 'Spremi',
+                  tekst: context.t('simp_spremi'),
                   ikona: Icons.check,
                   ucitava: provider.sprema,
-                  onPressed: () => _spremi(provider),
+                  onPressed: () => _spremi(provider, porukaSpremljeno),
                 ),
               ],
             ),

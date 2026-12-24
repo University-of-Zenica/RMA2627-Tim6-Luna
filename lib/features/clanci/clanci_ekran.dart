@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../core/postavke_provider.dart';
 import '../../core/prevodi.dart';
 import '../../core/widgets/luna_app_bar.dart';
 import '../../core/widgets/luna_kartica.dart';
@@ -63,6 +64,7 @@ class ClanciEkran extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<ClanciProvider>();
+    final jezikKod = context.watch<PostavkeProvider>().jezik.kod;
     final tema = Theme.of(context);
     final clanci = provider.clanci;
 
@@ -104,7 +106,7 @@ class ClanciEkran extends StatelessWidget {
               child: provider.ucitava && provider.svi.isEmpty
                   ? const Center(child: CircularProgressIndicator())
                   : RefreshIndicator(
-                      onRefresh: provider.ucitaj,
+                      onRefresh: () => provider.ucitaj(jezik: jezikKod),
                       child: clanci.isEmpty
                           ? ListView(
                               padding: const EdgeInsets.all(24),

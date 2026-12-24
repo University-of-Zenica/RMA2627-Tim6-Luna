@@ -15,6 +15,7 @@ class ClanciProvider extends ChangeNotifier {
 
   List<Clanak> _svi = [];
   String _odabranaFaza = 'sve';
+  String _jezik = 'bs';
   bool _ucitava = true;
   bool _izKesa = false;
 
@@ -32,12 +33,13 @@ class ClanciProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> ucitaj() async {
+  Future<void> ucitaj({String? jezik}) async {
+    if (jezik != null) _jezik = jezik;
     _ucitava = true;
     notifyListeners();
 
     try {
-      final odgovor = await _api.get('/api/clanci');
+      final odgovor = await _api.get('/api/clanci?lang=$_jezik');
       _svi = (odgovor['clanci'] as List<dynamic>)
           .map((e) => Clanak.fromJson(e as Map<String, dynamic>))
           .toList();

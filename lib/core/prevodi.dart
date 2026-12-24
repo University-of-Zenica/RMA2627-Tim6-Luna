@@ -66,7 +66,8 @@ class Prevodi {
       'visoki_kontrast_opis':
           'Jače boje teksta i dugmadi radi bolje čitljivosti',
       'izgled_tema': 'Izgled i tema',
-            // Dashboard
+
+      // Dashboard
       'dash_prazno_naslov': 'Dobrodošla u Lunu',
       'dash_prazno_opis':
           'Zabilježi početak posljednje menstruacije u kalendaru da bismo mogli procijeniti tvoj ciklus.',
@@ -91,7 +92,7 @@ class Prevodi {
       'faza_ovulacija': 'Ovulacija',
       'faza_lutealna': 'Lutealna',
 
-            // Analitika
+      // Analitika
       'an_naslov': 'Analitika',
       'an_prosjek': 'Prosječna dužina ciklusa',
       'an_najkraci': 'Najkraći ciklus',
@@ -109,7 +110,8 @@ class Prevodi {
           'Za analizu su potrebna bar dva zabilježena početka menstruacije. Unesi ih u kalendaru.',
       'an_procjena':
           'Ovo su statistike tvojih unosa i nisu medicinska dijagnoza.',
-          // PDF izvještaj
+
+      // PDF izvještaj
       'iz_naslov': 'PDF izvještaj',
       'iz_opis':
           'Izvještaj sadrži sažetak tvojih ciklusa, procjenu sljedeće menstruacije i historiju ciklusa. Možeš ga pokazati ginekologu.',
@@ -118,13 +120,144 @@ class Prevodi {
       'iz_podijeli': 'Podijeli ili sačuvaj',
       'iz_prazno': 'Za izvještaj je potreban bar jedan zabilježen ciklus.',
       'iz_greska': 'Izvještaj nije moguće napraviti. Pokušaj ponovo.',
-              // Članci
+
+      // Članci
       'cl_naslov': 'Savjeti i članci',
       'cl_sve': 'Sve',
       'cl_prazno': 'Nema članaka za odabranu fazu.',
       'cl_min': 'min čitanja',
       'cl_offline': 'Nema veze sa serverom. Prikazani su sačuvani članci.',
+
+      // Obavijesti (ob_)
+      'ob_naslov': 'Obavijesti i podsjetnici',
+      'ob_moji_podsjetnici': 'Moji podsjetnici',
+      'ob_moji_podsjetnici_opis': 'Terapija, kontracepcija i pregledi',
+      'ob_sekcija_ciklus': 'Podsjetnici za ciklus',
+      'ob_pocetak_menstruacije': 'Početak menstruacije',
+      'ob_dana_prije_opis': 'Obavijesti me {dani} dana prije očekivanog početka',
+      'ob_koliko_dana_unaprijed': 'Koliko dana unaprijed:',
+      'ob_1_dan': '1 dan',
+      'ob_n_dana': '{dani} dana',
+      'ob_plodni_dani': 'Plodni dani',
+      'ob_plodni_dani_opis': 'Obavijest na početku plodnog prozora',
+      'ob_dan_ovulacije': 'Dan ovulacije',
+      'ob_dan_ovulacije_opis': 'Podsjetnik na procijenjeni dan ovulacije',
+      'ob_sekcija_dnevno': 'Dnevno praćenje',
+      'ob_dnevni_simptomi': 'Podsjetnik za unos simptoma',
+      'ob_dnevni_simptomi_opis':
+          'Dnevni podsjetnik za bilježenje raspoloženja i simptoma',
+      'ob_vrijeme_podsjetnika': 'Vrijeme podsjetnika',
+      'ob_vrijeme_podsjetnika_opis': 'Važi za sve dnevne obavijesti',
+      'ob_sati_label': 'Sati (0–23)',
+      'ob_minute_label': 'Minute (0–59)',
+      'ob_otkazi': 'Otkaži',
+      'ob_spremi': 'Spremi',
+      'ob_probna_dugme': 'Pošalji probnu obavijest',
+      'ob_probna_poruka': 'Probna obavijest stiže za 10 sekundi.',
+
+      // Podsjetnici (pod_)
+      'pod_naslov': 'Podsjetnici',
+      'pod_prazno':
+          'Nemaš još nijedan podsjetnik.\nDodaj terapiju, kontracepciju ili pregled.',
+      'pod_dodaj': 'Dodaj',
+      'pod_novi': 'Novi podsjetnik',
+      'pod_tip_label': 'Tip podsjetnika',
+      'pod_tip_terapija': 'Terapija',
+      'pod_tip_kontracepcija': 'Kontracepcija',
+      'pod_tip_pregled': 'Ginekološki pregled',
+      'pod_naslov_label': 'Naslov',
+      'pod_naslov_hint': 'npr. Vitamin D, Tableta, Redovni pregled',
+      'pod_ponavljanje_label': 'Ponavljanje',
+      'pod_pon_nema': 'Nema',
+      'pod_pon_dnevno': 'Dnevno',
+      'pod_pon_sedmicno': 'Sedmično',
+      'pod_pon_mjesecno': 'Mjesečno',
+      'pod_odaberi_vrijeme': 'Odaberi vrijeme',
+      'pod_spremi_podsjetnik': 'Spremi podsjetnik',
+      'pod_u': 'u',
+
+      // Profil (prof_)
+      'prof_naslov': 'Moj profil',
+      'prof_licni_podaci': 'Lični podaci',
+      'prof_ime_label': 'Ime i prezime',
+      'prof_ime_greska': 'Unesi ime',
+      'prof_email_label': 'Email adresa',
+      'prof_email_greska': 'Unesi ispravan email',
+      'prof_parametri': 'Parametri ciklusa',
+      'prof_duzina_ciklusa': 'Prosječna dužina ciklusa',
+      'prof_trajanje_menstruacije': 'Trajanje menstruacije',
+      'prof_dana': 'dana',
+      'prof_sacuvaj': 'Sačuvaj izmjene',
+      'prof_sacuvano': 'Podaci profila su uspješno sačuvani.',
+
+      // Tema i palete (tema_, paleta_)
+      'tema_naslov': 'Izgled i tema',
+      'tema_rezim': 'Režim prikaza',
+      'tema_tamna': 'Tamna tema',
+      'tema_tamna_opis': 'Uključena tamna pozadina',
+      'tema_svijetla_opis': 'Uključena svijetla pozadina',
+      'tema_paleta': 'Paleta boja',
+      'paleta_ruza': 'Ruža',
+      'paleta_lavanda': 'Lavanda',
+      'paleta_menta': 'Menta',
+
+      // Kalendar (kal_)
+      'kal_naslov': 'Kalendar',
+      'kal_mjesec': 'Mjesec',
+      'kal_menstruacija': 'Menstruacija',
+      'kal_predvidjena': 'Predviđena menstruacija',
+      'kal_plodni_dani': 'Plodni dani',
+      'kal_ovulacija': 'Ovulacija',
+      'kal_trenutna_faza': 'Trenutna faza',
+      'kal_nema_podataka': 'nema dovoljno podataka',
+      'kal_sljedeca_nema': 'Sljedeća menstruacija: nema dovoljno podataka',
+      'kal_sljedeca_procjena': 'Sljedeća menstruacija (procjena)',
+      'kal_plodni_nema': 'Plodni prozor: nema dovoljno podataka',
+      'kal_plodni_procjena': 'Plodni prozor (procjena)',
+      'kal_ovulacija_procjena': 'Ovulacija (procjena)',
+      'kal_napomena':
+          'Ovo je samo procjena na osnovu tvojih prethodnih ciklusa. Stvarna ovulacija može biti drugačija, pa se ne smije koristiti kao kontracepcija ni kao medicinska dijagnoza.',
+      'kal_odabrani_dan': 'Odabrani dan',
+      'kal_kraj_menstruacije': 'Kraj menstruacije',
+      'kal_pocetak_menstruacije': 'Početak menstruacije',
+      'kal_unos_simptoma': 'Unos simptoma',
+      'kal_historija_simptoma': 'Historija simptoma',
+      'kal_historija_ciklusa': 'Historija ciklusa',
+      'kal_nema_ciklusa': 'Još nema zabilježenih ciklusa.',
+      'kal_u_toku': 'u toku',
+      'kal_dana': 'dana',
+      'kal_obrisi': 'Obriši',
+      'kal_brisanje_naslov': 'Brisanje ciklusa',
+      'kal_brisanje_opis': 'Da li sigurno želiš obrisati ovaj ciklus?',
+      'kal_odustani': 'Odustani',
+
+      // Simptomi (simp_)
+      'simp_naslov': 'Unos simptoma',
+      'simp_spremljeno': 'Unos je spremljen.',
+      'simp_uredujes': 'Uređuješ postojeći unos.',
+      'simp_kako_se_osjecas': 'Kako se osjećaš',
+      'simp_bol': 'Bol',
+      'simp_grcevi': 'Grčevi',
+      'simp_pms': 'PMS',
+      'simp_energija': 'Energija',
+      'simp_san': 'San',
+      'simp_raspolozenje': 'Raspoloženje',
+      'simp_biljeska': 'Bilješka',
+      'simp_biljeska_hint': 'Npr. glavobolja, umor, žudnja za slatkim...',
+      'simp_spremi': 'Spremi',
+
+      // Historija simptoma (hist_)
+      'hist_naslov': 'Historija simptoma',
+      'hist_brisanje_naslov': 'Brisanje unosa',
+      'hist_brisanje_opis': 'Da li sigurno želiš obrisati ovaj unos?',
+      'hist_odustani': 'Odustani',
+      'hist_obrisi': 'Obriši',
+      'hist_prethodni_mjesec': 'Prethodni mjesec',
+      'hist_sljedeci_mjesec': 'Sljedeći mjesec',
+      'hist_prazno': 'Nema unosa za ovaj mjesec.',
     },
+
+
     'en': {
       // General
       'postavke': 'Settings',
@@ -181,7 +314,7 @@ class Prevodi {
           'Stronger text and button colors for better readability',
       'izgled_tema': 'Appearance and theme',
 
-            // Dashboard
+      // Dashboard
       'dash_prazno_naslov': 'Welcome to Luna',
       'dash_prazno_opis':
           'Log the start of your last period in the calendar so we can estimate your cycle.',
@@ -206,7 +339,7 @@ class Prevodi {
       'faza_ovulacija': 'Ovulation',
       'faza_lutealna': 'Luteal',
 
-            // Analytics
+      // Analytics
       'an_naslov': 'Analytics',
       'an_prosjek': 'Average cycle length',
       'an_najkraci': 'Shortest cycle',
@@ -224,7 +357,8 @@ class Prevodi {
           'At least two logged period starts are needed for analysis. Add them in the calendar.',
       'an_procjena':
           'These are statistics of your entries and not a medical diagnosis.',
-                // PDF report
+
+      // PDF report
       'iz_naslov': 'PDF report',
       'iz_opis':
           'The report contains a summary of your cycles, an estimate of your next period and your cycle history. You can show it to your gynecologist.',
@@ -233,13 +367,141 @@ class Prevodi {
       'iz_podijeli': 'Share or save',
       'iz_prazno': 'At least one logged cycle is needed for the report.',
       'iz_greska': 'The report could not be created. Please try again.',
-          // Articles
+
+      // Articles
       'cl_naslov': 'Tips and articles',
       'cl_sve': 'All',
       'cl_prazno': 'No articles for the selected phase.',
       'cl_min': 'min read',
       'cl_offline': 'No connection to the server. Showing saved articles.',
-      
+
+      // Notifications (ob_)
+      'ob_naslov': 'Notifications and reminders',
+      'ob_moji_podsjetnici': 'My reminders',
+      'ob_moji_podsjetnici_opis': 'Medication, contraception and check-ups',
+      'ob_sekcija_ciklus': 'Cycle reminders',
+      'ob_pocetak_menstruacije': 'Period start',
+      'ob_dana_prije_opis': 'Notify me {dani} days before expected start',
+      'ob_koliko_dana_unaprijed': 'How many days in advance:',
+      'ob_1_dan': '1 day',
+      'ob_n_dana': '{dani} days',
+      'ob_plodni_dani': 'Fertile days',
+      'ob_plodni_dani_opis': 'Notification at the start of your fertile window',
+      'ob_dan_ovulacije': 'Ovulation day',
+      'ob_dan_ovulacije_opis': 'Reminder on your estimated ovulation day',
+      'ob_sekcija_dnevno': 'Daily tracking',
+      'ob_dnevni_simptomi': 'Symptom logging reminder',
+      'ob_dnevni_simptomi_opis':
+          'Daily reminder to log your mood and symptoms',
+      'ob_vrijeme_podsjetnika': 'Reminder time',
+      'ob_vrijeme_podsjetnika_opis': 'Applies to all daily notifications',
+      'ob_sati_label': 'Hours (0–23)',
+      'ob_minute_label': 'Minutes (0–59)',
+      'ob_otkazi': 'Cancel',
+      'ob_spremi': 'Save',
+      'ob_probna_dugme': 'Send test notification',
+      'ob_probna_poruka': 'Test notification will arrive in 10 seconds.',
+
+      // Reminders (pod_)
+      'pod_naslov': 'Reminders',
+      'pod_prazno':
+          'You have no reminders yet.\nAdd medication, contraception or a check-up.',
+      'pod_dodaj': 'Add',
+      'pod_novi': 'New reminder',
+      'pod_tip_label': 'Reminder type',
+      'pod_tip_terapija': 'Medication',
+      'pod_tip_kontracepcija': 'Contraception',
+      'pod_tip_pregled': 'Gynecologist check-up',
+      'pod_naslov_label': 'Title',
+      'pod_naslov_hint': 'e.g. Vitamin D, Pill, Routine check-up',
+      'pod_ponavljanje_label': 'Repeat',
+      'pod_pon_nema': 'None',
+      'pod_pon_dnevno': 'Daily',
+      'pod_pon_sedmicno': 'Weekly',
+      'pod_pon_mjesecno': 'Monthly',
+      'pod_odaberi_vrijeme': 'Select time',
+      'pod_spremi_podsjetnik': 'Save reminder',
+      'pod_u': 'at',
+
+      // Profile (prof_)
+      'prof_naslov': 'My profile',
+      'prof_licni_podaci': 'Personal information',
+      'prof_ime_label': 'Full name',
+      'prof_ime_greska': 'Enter your name',
+      'prof_email_label': 'Email address',
+      'prof_email_greska': 'Enter a valid email',
+      'prof_parametri': 'Cycle parameters',
+      'prof_duzina_ciklusa': 'Average cycle length',
+      'prof_trajanje_menstruacije': 'Period length',
+      'prof_dana': 'days',
+      'prof_sacuvaj': 'Save changes',
+      'prof_sacuvano': 'Profile details saved successfully.',
+
+      // Theme and palettes (tema_, paleta_)
+      'tema_naslov': 'Appearance and theme',
+      'tema_rezim': 'Display mode',
+      'tema_tamna': 'Dark theme',
+      'tema_tamna_opis': 'Dark background enabled',
+      'tema_svijetla_opis': 'Light background enabled',
+      'tema_paleta': 'Color palette',
+      'paleta_ruza': 'Rose',
+      'paleta_lavanda': 'Lavender',
+      'paleta_menta': 'Mint',
+
+      // Calendar (kal_)
+      'kal_naslov': 'Calendar',
+      'kal_mjesec': 'Month',
+      'kal_menstruacija': 'Period',
+      'kal_predvidjena': 'Predicted period',
+      'kal_plodni_dani': 'Fertile days',
+      'kal_ovulacija': 'Ovulation',
+      'kal_trenutna_faza': 'Current phase',
+      'kal_nema_podataka': 'not enough data',
+      'kal_sljedeca_nema': 'Next period: not enough data',
+      'kal_sljedeca_procjena': 'Next period (estimate)',
+      'kal_plodni_nema': 'Fertile window: not enough data',
+      'kal_plodni_procjena': 'Fertile window (estimate)',
+      'kal_ovulacija_procjena': 'Ovulation (estimate)',
+      'kal_napomena':
+          'This is only an estimate based on your previous cycles. Actual ovulation may differ, so it must not be used as contraception or as a medical diagnosis.',
+      'kal_odabrani_dan': 'Selected day',
+      'kal_kraj_menstruacije': 'End period',
+      'kal_pocetak_menstruacije': 'Start period',
+      'kal_unos_simptoma': 'Log symptoms',
+      'kal_historija_simptoma': 'Symptom history',
+      'kal_historija_ciklusa': 'Cycle history',
+      'kal_nema_ciklusa': 'No cycles logged yet.',
+      'kal_u_toku': 'ongoing',
+      'kal_dana': 'days',
+      'kal_obrisi': 'Delete',
+      'kal_brisanje_naslov': 'Delete cycle',
+      'kal_brisanje_opis': 'Are you sure you want to delete this cycle?',
+      'kal_odustani': 'Cancel',
+
+      // Symptoms (simp_)
+      'simp_naslov': 'Log symptoms',
+      'simp_spremljeno': 'Entry saved.',
+      'simp_uredujes': 'You are editing an existing entry.',
+      'simp_kako_se_osjecas': 'How are you feeling',
+      'simp_bol': 'Pain',
+      'simp_grcevi': 'Cramps',
+      'simp_pms': 'PMS',
+      'simp_energija': 'Energy',
+      'simp_san': 'Sleep',
+      'simp_raspolozenje': 'Mood',
+      'simp_biljeska': 'Note',
+      'simp_biljeska_hint': 'E.g. headache, fatigue, sweet cravings...',
+      'simp_spremi': 'Save',
+
+      // Symptom history (hist_)
+      'hist_naslov': 'Symptom history',
+      'hist_brisanje_naslov': 'Delete entry',
+      'hist_brisanje_opis': 'Are you sure you want to delete this entry?',
+      'hist_odustani': 'Cancel',
+      'hist_obrisi': 'Delete',
+      'hist_prethodni_mjesec': 'Previous month',
+      'hist_sljedeci_mjesec': 'Next month',
+      'hist_prazno': 'No entries for this month.',
     },
   };
 }

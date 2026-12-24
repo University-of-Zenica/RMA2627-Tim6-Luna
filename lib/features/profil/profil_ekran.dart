@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../core/prevodi.dart';
 import '../../core/rute.dart';
 import '../../core/widgets/luna_app_bar.dart';
 import '../../core/widgets/luna_dugme.dart';
@@ -39,7 +40,7 @@ class _ProfilEkranState extends State<ProfilEkran> {
     super.dispose();
   }
 
-  Future<void> _sacuvaj() async {
+  Future<void> _sacuvaj(String porukaSacuvano) async {
     if (!(_formaKljuc.currentState?.validate() ?? false)) return;
 
     setState(() => _cuvanjeUToku = true);
@@ -53,7 +54,7 @@ class _ProfilEkranState extends State<ProfilEkran> {
     setState(() => _cuvanjeUToku = false);
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Podaci profila su uspješno sačuvani.')),
+      SnackBar(content: Text(porukaSacuvano)),
     );
   }
 
@@ -62,13 +63,17 @@ class _ProfilEkranState extends State<ProfilEkran> {
     final profil = context.watch<ProfilProvider>();
     final sema = Theme.of(context).colorScheme;
     final tekstTema = Theme.of(context).textTheme;
+    final imeGreska = context.t('prof_ime_greska');
+    final emailGreska = context.t('prof_email_greska');
+    final porukaSacuvano = context.t('prof_sacuvano');
+    final dana = context.t('prof_dana');
 
     return Scaffold(
       appBar: LunaAppBar(
-        naslov: 'Moj profil',
+        naslov: context.t('prof_naslov'),
         akcije: [
           IconButton(
-            tooltip: 'Izgled i tema',
+            tooltip: context.t('izgled_tema'),
             icon: const Icon(Icons.palette_outlined),
             onPressed: () => Navigator.pushNamed(context, Rute.postavkeTeme),
           ),
@@ -104,18 +109,18 @@ class _ProfilEkranState extends State<ProfilEkran> {
               ),
             ),
             const SizedBox(height: 24),
-            Text('Lični podaci', style: tekstTema.titleMedium),
+            Text(context.t('prof_licni_podaci'), style: tekstTema.titleMedium),
             const SizedBox(height: 8),
             LunaKartica(
               child: Column(
                 children: [
                   LunaInputPolje(
                     controller: _imeKontroler,
-                    labela: 'Ime i prezime',
+                    labela: context.t('prof_ime_label'),
                     ikona: Icons.person_outline_rounded,
                     validator: (vrijednost) {
                       if (vrijednost == null || vrijednost.trim().isEmpty) {
-                        return 'Unesi ime';
+                        return imeGreska;
                       }
                       return null;
                     },
@@ -123,12 +128,12 @@ class _ProfilEkranState extends State<ProfilEkran> {
                   const SizedBox(height: 12),
                   LunaInputPolje(
                     controller: _emailKontroler,
-                    labela: 'Email adresa',
+                    labela: context.t('prof_email_label'),
                     ikona: Icons.email_outlined,
                     tip: TextInputType.emailAddress,
                     validator: (vrijednost) {
                       if (vrijednost == null || !vrijednost.contains('@')) {
-                        return 'Unesi ispravan email';
+                        return emailGreska;
                       }
                       return null;
                     },
@@ -137,14 +142,14 @@ class _ProfilEkranState extends State<ProfilEkran> {
               ),
             ),
             const SizedBox(height: 24),
-            Text('Parametri ciklusa', style: tekstTema.titleMedium),
+            Text(context.t('prof_parametri'), style: tekstTema.titleMedium),
             const SizedBox(height: 8),
             LunaKartica(
               child: Column(
                 children: [
                   _BrojacRed(
-                    naslov: 'Prosječna dužina ciklusa',
-                    vrijednost: '$_duzinaCiklusa dana',
+                    naslov: context.t('prof_duzina_ciklusa'),
+                    vrijednost: '$_duzinaCiklusa $dana',
                     naMinus: _duzinaCiklusa > 20
                         ? () => setState(() => _duzinaCiklusa--)
                         : null,
@@ -154,8 +159,8 @@ class _ProfilEkranState extends State<ProfilEkran> {
                   ),
                   const Divider(height: 24),
                   _BrojacRed(
-                    naslov: 'Trajanje menstruacije',
-                    vrijednost: '$_trajanjeMenstruacije dana',
+                    naslov: context.t('prof_trajanje_menstruacije'),
+                    vrijednost: '$_trajanjeMenstruacije $dana',
                     naMinus: _trajanjeMenstruacije > 2
                         ? () => setState(() => _trajanjeMenstruacije--)
                         : null,
@@ -168,10 +173,10 @@ class _ProfilEkranState extends State<ProfilEkran> {
             ),
             const SizedBox(height: 28),
             LunaDugme(
-              tekst: 'Sačuvaj izmjene',
+              tekst: context.t('prof_sacuvaj'),
               ikona: Icons.check_rounded,
               ucitava: _cuvanjeUToku,
-              onPressed: _sacuvaj,
+              onPressed: () => _sacuvaj(porukaSacuvano),
             ),
           ],
         ),

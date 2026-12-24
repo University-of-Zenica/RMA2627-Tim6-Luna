@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../core/postavke_provider.dart';
+import '../../core/prevodi.dart';
 import '../../core/widgets/luna_app_bar.dart';
 import '../../core/widgets/luna_dugme.dart';
 import '../../core/widgets/luna_kartica.dart';
@@ -22,39 +24,42 @@ class _PodsjetniciEkranState extends State<PodsjetniciEkran> {
     });
   }
 
-  String _oznakaTipa(String tip) {
+  String _oznakaTipa(BuildContext context, String tip) {
     switch (tip) {
       case 'kontracepcija':
-        return 'Kontracepcija';
+        return context.t('pod_tip_kontracepcija');
       case 'pregled':
-        return 'Ginekološki pregled';
+        return context.t('pod_tip_pregled');
       default:
-        return 'Terapija';
+        return context.t('pod_tip_terapija');
     }
   }
 
-  String _oznakaPonavljanja(String ponavljanje) {
+  String _oznakaPonavljanja(BuildContext context, String ponavljanje) {
     switch (ponavljanje) {
       case 'dnevno':
-        return 'Dnevno';
+        return context.t('pod_pon_dnevno');
       case 'sedmicno':
-        return 'Sedmično';
+        return context.t('pod_pon_sedmicno');
       case 'mjesecno':
-        return 'Mjesečno';
+        return context.t('pod_pon_mjesecno');
       default:
-        return 'Nema';
+        return context.t('pod_pon_nema');
     }
   }
 
-  String _formatirajDatumVrijeme(DateTime dt) {
+  String _formatirajDatumVrijeme(DateTime dt, String veznikU) {
     final dan = dt.day.toString().padLeft(2, '0');
     final mjesec = dt.month.toString().padLeft(2, '0');
     final sat = dt.hour.toString().padLeft(2, '0');
     final minuta = dt.minute.toString().padLeft(2, '0');
-    return '$dan.$mjesec.${dt.year}. u $sat:$minuta';
+    return '$dan.$mjesec.${dt.year}. $veznikU $sat:$minuta';
   }
 
   Future<void> _otvoriFormuZaDodavanje(BuildContext context) async {
+    final jezik = context.read<PostavkeProvider>().jezik;
+    String tr(String kljuc) => Prevodi.dohvati(jezik, kljuc);
+
     final naslovController = TextEditingController();
     String tip = 'terapija';
     String ponavljanje = 'dnevno';
@@ -79,28 +84,28 @@ class _PodsjetniciEkranState extends State<PodsjetniciEkran> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    'Novi podsjetnik',
+                    tr('pod_novi'),
                     style: Theme.of(ctx).textTheme.titleLarge,
                   ),
                   const SizedBox(height: 16),
                   DropdownButtonFormField<String>(
                     value: tip,
-                    decoration: const InputDecoration(
-                      labelText: 'Tip podsjetnika',
-                      border: OutlineInputBorder(),
+                    decoration: InputDecoration(
+                      labelText: tr('pod_tip_label'),
+                      border: const OutlineInputBorder(),
                     ),
-                    items: const [
+                    items: [
                       DropdownMenuItem(
                         value: 'terapija',
-                        child: Text('Terapija'),
+                        child: Text(tr('pod_tip_terapija')),
                       ),
                       DropdownMenuItem(
                         value: 'kontracepcija',
-                        child: Text('Kontracepcija'),
+                        child: Text(tr('pod_tip_kontracepcija')),
                       ),
                       DropdownMenuItem(
                         value: 'pregled',
-                        child: Text('Ginekološki pregled'),
+                        child: Text(tr('pod_tip_pregled')),
                       ),
                     ],
                     onChanged: (v) {
@@ -110,29 +115,35 @@ class _PodsjetniciEkranState extends State<PodsjetniciEkran> {
                   const SizedBox(height: 12),
                   TextField(
                     controller: naslovController,
-                    decoration: const InputDecoration(
-                      labelText: 'Naslov',
-                      hintText: 'npr. Vitamin D, Tableta, Redovni pregled',
-                      border: OutlineInputBorder(),
+                    decoration: InputDecoration(
+                      labelText: tr('pod_naslov_label'),
+                      hintText: tr('pod_naslov_hint'),
+                      border: const OutlineInputBorder(),
                     ),
                   ),
                   const SizedBox(height: 12),
                   DropdownButtonFormField<String>(
                     value: ponavljanje,
-                    decoration: const InputDecoration(
-                      labelText: 'Ponavljanje',
-                      border: OutlineInputBorder(),
+                    decoration: InputDecoration(
+                      labelText: tr('pod_ponavljanje_label'),
+                      border: const OutlineInputBorder(),
                     ),
-                    items: const [
-                      DropdownMenuItem(value: 'nema', child: Text('Nema')),
-                      DropdownMenuItem(value: 'dnevno', child: Text('Dnevno')),
+                    items: [
+                      DropdownMenuItem(
+                        value: 'nema',
+                        child: Text(tr('pod_pon_nema')),
+                      ),
+                      DropdownMenuItem(
+                        value: 'dnevno',
+                        child: Text(tr('pod_pon_dnevno')),
+                      ),
                       DropdownMenuItem(
                         value: 'sedmicno',
-                        child: Text('Sedmično'),
+                        child: Text(tr('pod_pon_sedmicno')),
                       ),
                       DropdownMenuItem(
                         value: 'mjesecno',
-                        child: Text('Mjesečno'),
+                        child: Text(tr('pod_pon_mjesecno')),
                       ),
                     ],
                     onChanged: (v) {
@@ -169,10 +180,80 @@ class _PodsjetniciEkranState extends State<PodsjetniciEkran> {
                           icon: const Icon(Icons.access_time_outlined),
                           label: Text(odabranoVrijeme.format(ctx)),
                           onPressed: () async {
-                            final t = await showTimePicker(
-                              context: ctx,
-                              initialTime: odabranoVrijeme,
+                            final satiController = TextEditingController(
+                              text: odabranoVrijeme.hour.toString().padLeft(2, '0'),
                             );
+                            final minuteController = TextEditingController(
+                              text: odabranoVrijeme.minute.toString().padLeft(2, '0'),
+                            );
+
+                            final t = await showDialog<TimeOfDay>(
+                              context: ctx,
+                              builder: (dialogCtx) => AlertDialog(
+                                title: Text(tr('pod_odaberi_vrijeme')),
+                                content: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Expanded(
+                                      child: TextField(
+                                        controller: satiController,
+                                        keyboardType: TextInputType.number,
+                                        maxLength: 2,
+                                        textAlign: TextAlign.center,
+                                        decoration: InputDecoration(
+                                          labelText: tr('ob_sati_label'),
+                                          counterText: '',
+                                          border: const OutlineInputBorder(),
+                                        ),
+                                      ),
+                                    ),
+                                    const Padding(
+                                      padding: EdgeInsets.symmetric(horizontal: 10),
+                                      child: Text(
+                                        ':',
+                                        style: TextStyle(
+                                          fontSize: 24,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    ),
+                                    Expanded(
+                                      child: TextField(
+                                        controller: minuteController,
+                                        keyboardType: TextInputType.number,
+                                        maxLength: 2,
+                                        textAlign: TextAlign.center,
+                                        decoration: InputDecoration(
+                                          labelText: tr('ob_minute_label'),
+                                          counterText: '',
+                                          border: const OutlineInputBorder(),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                actions: [
+                                  TextButton(
+                                    onPressed: () => Navigator.pop(dialogCtx),
+                                    child: Text(tr('ob_otkazi')),
+                                  ),
+                                  FilledButton(
+                                    onPressed: () {
+                                      final h = int.tryParse(satiController.text) ?? -1;
+                                      final m = int.tryParse(minuteController.text) ?? -1;
+                                      if (h >= 0 && h <= 23 && m >= 0 && m <= 59) {
+                                        Navigator.pop(
+                                          dialogCtx,
+                                          TimeOfDay(hour: h, minute: m),
+                                        );
+                                      }
+                                    },
+                                    child: Text(tr('ob_spremi')),
+                                  ),
+                                ],
+                              ),
+                            );
+
                             if (t != null) {
                               setModalState(() => odabranoVrijeme = t);
                             }
@@ -183,7 +264,7 @@ class _PodsjetniciEkranState extends State<PodsjetniciEkran> {
                   ),
                   const SizedBox(height: 20),
                   LunaDugme(
-                    tekst: 'Spremi podsjetnik',
+                    tekst: tr('pod_spremi_podsjetnik'),
                     ikona: Icons.check,
                     onPressed: () async {
                       final naslov = naslovController.text.trim();
@@ -223,9 +304,10 @@ class _PodsjetniciEkranState extends State<PodsjetniciEkran> {
     final provider = context.watch<PodsjetniciProvider>();
     final sema = Theme.of(context).colorScheme;
     final tekstTema = Theme.of(context).textTheme;
+    final veznikU = context.t('pod_u');
 
     return Scaffold(
-      appBar: const LunaAppBar(naslov: 'Podsjetnici'),
+      appBar: LunaAppBar(naslov: context.t('pod_naslov')),
       body: provider.ucitavanje
           ? const Center(child: CircularProgressIndicator())
           : provider.podsjetnici.isEmpty
@@ -233,7 +315,7 @@ class _PodsjetniciEkranState extends State<PodsjetniciEkran> {
                   child: Padding(
                     padding: const EdgeInsets.all(24),
                     child: Text(
-                      'Nemaš još nijedan podsjetnik.\nDodaj terapiju, kontracepciju ili pregled.',
+                      context.t('pod_prazno'),
                       textAlign: TextAlign.center,
                       style: tekstTema.bodyMedium?.copyWith(
                         color: sema.onSurfaceVariant,
@@ -260,14 +342,14 @@ class _PodsjetniciEkranState extends State<PodsjetniciEkran> {
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
-                                  '${_oznakaTipa(p.tip)} • ${_oznakaPonavljanja(p.ponavljanje)}',
+                                  '${_oznakaTipa(context, p.tip)} • ${_oznakaPonavljanja(context, p.ponavljanje)}',
                                   style: tekstTema.bodySmall?.copyWith(
                                     color: sema.primary,
                                   ),
                                 ),
                                 const SizedBox(height: 2),
                                 Text(
-                                  _formatirajDatumVrijeme(p.datumVrijeme),
+                                  _formatirajDatumVrijeme(p.datumVrijeme, veznikU),
                                   style: tekstTema.bodySmall?.copyWith(
                                     color: sema.onSurfaceVariant,
                                   ),
@@ -294,7 +376,7 @@ class _PodsjetniciEkranState extends State<PodsjetniciEkran> {
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _otvoriFormuZaDodavanje(context),
         icon: const Icon(Icons.add),
-        label: const Text('Dodaj'),
+        label: Text(context.t('pod_dodaj')),
       ),
     );
   }
