@@ -36,16 +36,19 @@ class _PocetnaEkranState extends State<PocetnaEkran> {
     super.initState();
     _ucitaj();
 
-    // Poslije prvog iscrtavanja, jer se provider ne smije mijenjati usred build-a.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+        // Poslije prvog iscrtavanja, jer se provider ne smije mijenjati usred build-a.
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
       final korisnik = context.read<AuthProvider>().korisnik;
       if (korisnik == null) return;
-      context.read<ProfilProvider>().uskladiSaKorisnikom(
-            id: korisnik.id,
-            ime: korisnik.ime,
-            email: korisnik.email,
-          );
+
+      final profil = context.read<ProfilProvider>();
+      await profil.uskladiSaKorisnikom(
+        id: korisnik.id,
+        ime: korisnik.ime,
+        email: korisnik.email,
+      );
+      await profil.ucitajSaServera();
     });
   }
 
