@@ -124,6 +124,11 @@ class Prevodi {
       'cl_prazno': 'Nema članaka za odabranu fazu.',
       'cl_min': 'min čitanja',
       'cl_offline': 'Nema veze sa serverom. Prikazani su sačuvani članci.',
+            // Dashboard: simptomi i savjet dana
+      'dash_simptomi_naslov': 'Kako se osjećaš danas?',
+      'dash_simptomi_prazno': 'Unesi simptome i raspoloženje',
+      'dash_simptomi_spremljeno': 'Današnji unos je spremljen',
+      'dash_savjet_naslov': 'Savjet dana',
     },
     'en': {
       // General
@@ -239,6 +244,11 @@ class Prevodi {
       'cl_prazno': 'No articles for the selected phase.',
       'cl_min': 'min read',
       'cl_offline': 'No connection to the server. Showing saved articles.',
+            // Dashboard: symptoms and tip of the day
+      'dash_simptomi_naslov': 'How do you feel today?',
+      'dash_simptomi_prazno': 'Log your symptoms and mood',
+      'dash_simptomi_spremljeno': "Today's entry is saved",
+      'dash_savjet_naslov': 'Tip of the day',
       
     },
   };

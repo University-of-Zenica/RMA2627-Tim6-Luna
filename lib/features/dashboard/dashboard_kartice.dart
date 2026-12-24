@@ -6,6 +6,8 @@ import '../../core/widgets/luna_dugme.dart';
 import '../../core/widgets/luna_kartica.dart';
 import '../../data/modeli/faza_ciklusa.dart';
 import 'dashboard_podaci.dart';
+import '../../data/modeli/dnevni_unos.dart';
+import '../clanci/clanak.dart';
 
 /// Prikazuje se dok korisnica još nema nijedan unesen ciklus.
 class PraznoStanjeKartica extends StatelessWidget {
@@ -202,6 +204,104 @@ class PrecacaKartica extends StatelessWidget {
             textAlign: TextAlign.center,
             style: tema.textTheme.bodyMedium,
           ),
+        ],
+      ),
+    );
+  }
+}
+/// Brzi unos simptoma: pokazuje je li današnji unos već spremljen.
+class SimptomiKartica extends StatelessWidget {
+  final DnevniUnos? unos;
+  final VoidCallback naTap;
+
+  const SimptomiKartica({super.key, required this.unos, required this.naTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+
+    final String opis;
+    if (unos == null) {
+      opis = context.t('dash_simptomi_prazno');
+    } else {
+      final raspolozenje = unos!.raspolozenje;
+      opis = raspolozenje == null
+          ? context.t('dash_simptomi_spremljeno')
+          : '${context.t('dash_simptomi_spremljeno')}: $raspolozenje';
+    }
+
+    return LunaKartica(
+      onTap: naTap,
+      child: Row(
+        children: [
+          Icon(
+            unos == null ? Icons.edit_note_rounded : Icons.check_circle_rounded,
+            size: 32,
+            color: tema.colorScheme.primary,
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  context.t('dash_simptomi_naslov'),
+                  style: tema.textTheme.titleMedium,
+                ),
+                const SizedBox(height: 2),
+                Text(opis, style: tema.textTheme.bodyMedium),
+              ],
+            ),
+          ),
+          const Icon(Icons.chevron_right_rounded),
+        ],
+      ),
+    );
+  }
+}
+
+/// Članak dana, birat se prema trenutnoj fazi ciklusa.
+class SavjetKartica extends StatelessWidget {
+  final Clanak clanak;
+  final VoidCallback naTap;
+
+  const SavjetKartica({super.key, required this.clanak, required this.naTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+
+    return LunaKartica(
+      onTap: naTap,
+      child: Row(
+        children: [
+          Icon(
+            Icons.lightbulb_outline_rounded,
+            size: 32,
+            color: tema.colorScheme.primary,
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  context.t('dash_savjet_naslov'),
+                  style: tema.textTheme.bodySmall?.copyWith(
+                    color: tema.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(clanak.naslov, style: tema.textTheme.titleMedium),
+                const SizedBox(height: 2),
+                Text(
+                  '${clanak.kategorija} • ${clanak.vrijemeCitanja} ${context.t('cl_min')}',
+                  style: tema.textTheme.bodySmall,
+                ),
+              ],
+            ),
+          ),
+          const Icon(Icons.chevron_right_rounded),
         ],
       ),
     );
