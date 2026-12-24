@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/prevodi.dart';
 import '../../core/widgets/luna_app_bar.dart';
 import '../../core/widgets/luna_kartica.dart';
 import '../../core/widgets/luna_mjesec.dart';
@@ -16,7 +17,7 @@ class OAplikacijiEkran extends StatelessWidget {
 
     return Scaffold(
       extendBodyBehindAppBar: true,
-      appBar: const LunaAppBar(naslov: 'O aplikaciji'),
+      appBar: LunaAppBar(naslov: context.t('o_aplikaciji')),
       body: LunaPozadina(
         child: ListView(
           padding: const EdgeInsets.all(16),
@@ -29,7 +30,7 @@ class OAplikacijiEkran extends StatelessWidget {
             ),
             Center(
               child: Text(
-                'Verzija $_verzija',
+                '${context.t('ab_verzija')} $_verzija',
                 style: tema.textTheme.bodyMedium?.copyWith(
                   color: tema.colorScheme.onSurfaceVariant,
                 ),
@@ -40,12 +41,13 @@ class OAplikacijiEkran extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('O Luni', style: tema.textTheme.titleMedium),
+                  Text(
+                    context.t('ab_o_luni'),
+                    style: tema.textTheme.titleMedium,
+                  ),
                   const SizedBox(height: 8),
                   Text(
-                    'Luna ti pomaže da pratiš menstrualni ciklus, simptome i '
-                    'raspoloženje, da procijeniš plodne dane i ovulaciju, te da '
-                    'dobiješ podsjetnike, pregled statistike i izvještaj za ginekologa.',
+                    context.t('ab_opis'),
                     style: tema.textTheme.bodyMedium,
                   ),
                 ],
@@ -56,7 +58,7 @@ class OAplikacijiEkran extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Tim', style: tema.textTheme.titleMedium),
+                  Text(context.t('ab_tim'), style: tema.textTheme.titleMedium),
                   const SizedBox(height: 8),
                   for (final ime in _tim)
                     Padding(
@@ -65,7 +67,7 @@ class OAplikacijiEkran extends StatelessWidget {
                     ),
                   const SizedBox(height: 8),
                   Text(
-                    'Razvoj mobilnih aplikacija, UNZE, PTF, 2026/2027',
+                    context.t('ab_predmet'),
                     style: tema.textTheme.bodySmall?.copyWith(
                       color: tema.colorScheme.onSurfaceVariant,
                     ),
@@ -78,14 +80,14 @@ class OAplikacijiEkran extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(Icons.info_outline_rounded, color: tema.colorScheme.primary),
+                  Icon(
+                    Icons.info_outline_rounded,
+                    color: tema.colorScheme.primary,
+                  ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
-                      'Luna ne zamjenjuje savjet ljekara. Predviđanja menstruacije, '
-                      'ovulacije i plodnih dana su samo procjene na osnovu tvojih '
-                      'unosa i ne smiju se koristiti kao jedina metoda kontracepcije '
-                      'ili dijagnostike. Za zdravstvene probleme obrati se ginekologu.',
+                      context.t('ab_napomena'),
                       style: tema.textTheme.bodyMedium,
                     ),
                   ),

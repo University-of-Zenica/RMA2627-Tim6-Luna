@@ -129,6 +129,16 @@ class Prevodi {
       'dash_simptomi_prazno': 'Unesi simptome i raspoloženje',
       'dash_simptomi_spremljeno': 'Današnji unos je spremljen',
       'dash_savjet_naslov': 'Savjet dana',
+            // O aplikaciji
+      'ab_verzija': 'Verzija',
+      'ab_o_luni': 'O Luni',
+      'ab_opis':
+          'Luna ti pomaže da pratiš menstrualni ciklus, simptome i raspoloženje, da procijeniš plodne dane i ovulaciju, te da dobiješ podsjetnike, pregled statistike i izvještaj za ginekologa.',
+      'ab_tim': 'Tim',
+      'ab_predmet': 'Razvoj mobilnih aplikacija, UNZE, PTF, 2026/2027',
+      'ab_napomena':
+          'Luna ne zamjenjuje savjet ljekara. Predviđanja menstruacije, ovulacije i plodnih dana su samo procjene na osnovu tvojih unosa i ne smiju se koristiti kao jedina metoda kontracepcije ili dijagnostike. Za zdravstvene probleme obrati se ginekologu.',
+
     },
     'en': {
       // General
@@ -249,6 +259,15 @@ class Prevodi {
       'dash_simptomi_prazno': 'Log your symptoms and mood',
       'dash_simptomi_spremljeno': "Today's entry is saved",
       'dash_savjet_naslov': 'Tip of the day',
+            // About
+      'ab_verzija': 'Version',
+      'ab_o_luni': 'About Luna',
+      'ab_opis':
+          'Luna helps you track your menstrual cycle, symptoms and mood, estimate fertile days and ovulation, and get reminders, statistics and a report for your gynecologist.',
+      'ab_tim': 'Team',
+      'ab_predmet': 'Mobile Application Development, UNZE, PTF, 2026/2027',
+      'ab_napomena':
+          'Luna does not replace medical advice. Predictions of your period, ovulation and fertile days are only estimates based on your entries and must not be used as the only method of contraception or diagnosis. For health problems, see your gynecologist.',  
       
     },
   };
