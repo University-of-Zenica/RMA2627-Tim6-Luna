@@ -26,7 +26,7 @@ Future<void> main() async {
   final authProvider = AuthProvider();
   await authProvider.ucitajSesiju();
 
-  final profilProvider = ProfilProvider();
+  final profilProvider = ProfilProvider(dohvatiToken: () => authProvider.token);
   await profilProvider.ucitajProfil();
 
   final obavijestiProvider = ObavijestiProvider();

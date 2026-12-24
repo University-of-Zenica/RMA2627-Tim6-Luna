@@ -8,13 +8,16 @@ import '../../core/widgets/luna_app_bar.dart';
 import '../../core/widgets/luna_dugme.dart';
 import '../../core/widgets/luna_pozadina.dart';
 import '../../data/modeli/ciklus.dart';
+import '../../data/modeli/dnevni_unos.dart';
 import '../../data/repozitoriji/ciklus_repozitorij.dart';
 import '../autentifikacija/auth_provider.dart';
+import '../clanci/clanci_provider.dart';
 import '../profil/profil_provider.dart';
 import 'dashboard_kartice.dart';
 import 'dashboard_podaci.dart';
 
-/// Glavni ekran: faza ciklusa, dani do menstruacije i plodni prozor.
+/// Glavni ekran: faza ciklusa, dani do menstruacije, plodni prozor,
+/// brzi unos simptoma i savjet dana.
 class PocetnaEkran extends StatefulWidget {
   const PocetnaEkran({super.key});
 
@@ -25,6 +28,7 @@ class PocetnaEkran extends StatefulWidget {
 class _PocetnaEkranState extends State<PocetnaEkran> {
   final _repozitorij = CiklusRepozitorij();
   List<Ciklus> _ciklusi = [];
+  DnevniUnos? _danasnjiUnos;
   bool _ucitano = false;
 
   @override
@@ -32,25 +36,30 @@ class _PocetnaEkranState extends State<PocetnaEkran> {
     super.initState();
     _ucitaj();
 
-    // Poslije prvog iscrtavanja, jer se provider ne smije mijenjati usred build-a.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+        // Poslije prvog iscrtavanja, jer se provider ne smije mijenjati usred build-a.
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
       final korisnik = context.read<AuthProvider>().korisnik;
       if (korisnik == null) return;
-      context.read<ProfilProvider>().uskladiSaKorisnikom(
-            id: korisnik.id,
-            ime: korisnik.ime,
-            email: korisnik.email,
-          );
+
+      final profil = context.read<ProfilProvider>();
+      await profil.uskladiSaKorisnikom(
+        id: korisnik.id,
+        ime: korisnik.ime,
+        email: korisnik.email,
+      );
+      await profil.ucitajSaServera();
     });
   }
 
   Future<void> _ucitaj() async {
     try {
       final ciklusi = await _repozitorij.dohvatiCikluse();
+      final unos = await _repozitorij.dohvatiDnevniUnos(DateTime.now());
       if (!mounted) return;
       setState(() {
         _ciklusi = ciklusi;
+        _danasnjiUnos = unos;
         _ucitano = true;
       });
     } catch (_) {
@@ -60,9 +69,9 @@ class _PocetnaEkranState extends State<PocetnaEkran> {
   }
 
   /// Otvara drugi ekran, a kad se vratimo, ponovo učitava podatke
-  /// (jer je u kalendaru možda unesen novi ciklus).
-  Future<void> _otvori(String ruta) async {
-    await Navigator.pushNamed(context, ruta);
+  /// (jer je u kalendaru ili simptomima možda nešto uneseno).
+  Future<void> _otvori(String ruta, {Object? argumenti}) async {
+    await Navigator.pushNamed(context, ruta, arguments: argumenti);
     if (mounted) _ucitaj();
   }
 
@@ -72,6 +81,7 @@ class _PocetnaEkranState extends State<PocetnaEkran> {
     final auth = context.watch<AuthProvider>();
     final profil = context.watch<ProfilProvider>();
     final jezik = context.watch<PostavkeProvider>().jezik;
+    final clanci = context.watch<ClanciProvider>();
 
     final podaci = DashboardPodaci.izracunaj(
       _ciklusi,
@@ -79,6 +89,7 @@ class _PocetnaEkranState extends State<PocetnaEkran> {
     );
     final format = DateFormat('d. MMM', jezik.kod);
     final ime = auth.korisnik?.ime ?? profil.ime;
+    final savjet = clanci.savjetDana(faza: podaci?.faza?.name);
 
     return Scaffold(
       extendBodyBehindAppBar: true,
@@ -134,8 +145,23 @@ class _PocetnaEkranState extends State<PocetnaEkran> {
                         ),
                       ),
                     ],
+                    const SizedBox(height: 12),
+                    SimptomiKartica(
+                      unos: _danasnjiUnos,
+                      naTap: () => _otvori(
+                        Rute.simptomi,
+                        argumenti: DateTime.now(),
+                      ),
+                    ),
+                    if (savjet != null) ...[
+                      const SizedBox(height: 12),
+                      SavjetKartica(
+                        clanak: savjet,
+                        naTap: () => _otvori(Rute.clanci),
+                      ),
+                    ],
                     const SizedBox(height: 16),
-                                        Row(
+                    Row(
                       children: [
                         Expanded(
                           child: PrecacaKartica(
