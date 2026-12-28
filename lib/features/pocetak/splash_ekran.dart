@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../../core/rute.dart';
 import '../../core/widgets/luna_mjesec.dart';
 import '../../core/widgets/luna_pozadina.dart';
+import 'package:provider/provider.dart';
+import '../autentifikacija/auth_provider.dart';
 
 class SplashEkran extends StatefulWidget {
   const SplashEkran({super.key});
@@ -16,7 +18,11 @@ class _SplashEkranState extends State<SplashEkran> {
     super.initState();
     Future.delayed(const Duration(milliseconds: 2500), () {
       if (!mounted) return;
-      Navigator.pushReplacementNamed(context, Rute.dobrodoslica);
+      final prijavljen = context.read<AuthProvider>().jePrijavljen;
+      Navigator.pushReplacementNamed(
+        context,
+        prijavljen ? Rute.pocetna : Rute.dobrodoslica,
+      );
     });
   }
 

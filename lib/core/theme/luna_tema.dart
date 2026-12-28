@@ -17,17 +17,21 @@ enum LunaPaleta {
 class LunaTema {
   LunaTema._();
 
-  static ThemeData svijetla([LunaPaleta paleta = LunaPaleta.ruza]) {
+    static ThemeData svijetla([LunaPaleta paleta = LunaPaleta.ruza]) {
+    // Pozadina je vrlo blaga nijansa odabrane palete, a ne fiksna roza.
+    final pozadina =
+        Color.alphaBlend(paleta.osnovnaBoja.withAlpha(16), Colors.white);
+
     final sema = ColorScheme.fromSeed(
       seedColor: paleta.osnovnaBoja,
       brightness: Brightness.light,
     ).copyWith(
       primary: paleta.osnovnaBoja,
       secondary: LunaBoje.breskva,
-      surface: LunaBoje.pozadina,
+      surface: pozadina,
       error: LunaBoje.greska,
     );
-    return _napravi(sema, LunaBoje.pozadina);
+    return _napravi(sema, pozadina);
   }
 
   static ThemeData tamna([LunaPaleta paleta = LunaPaleta.ruza]) {

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import '../theme/luna_boje.dart';
 
-/// Pozadina s blagim gradijentom i zvijezdama.
+/// Pozadina s blagim gradijentom i zvijezdama, u boji odabrane palete.
 class LunaPozadina extends StatelessWidget {
   final Widget child;
 
@@ -22,9 +21,13 @@ class LunaPozadina extends StatelessWidget {
     final tamno = Theme.of(context).brightness == Brightness.dark;
     final sema = Theme.of(context).colorScheme;
 
+    // Vrlo blaga nijansa primarne boje preko bijele.
+    Color nijansa(int providnost) =>
+        Color.alphaBlend(sema.primary.withAlpha(providnost), Colors.white);
+
     final List<Color> boje = tamno
         ? [sema.surface, sema.surfaceContainerHighest]
-        : [LunaBoje.breskvaSvijetla, LunaBoje.pozadina, const Color(0xFFFFE3E8)];
+        : [nijansa(46), nijansa(14), nijansa(34)];
 
     return Container(
       decoration: BoxDecoration(
@@ -43,7 +46,7 @@ class LunaPozadina extends StatelessWidget {
               child: Icon(
                 Icons.star_rounded,
                 size: z.$2,
-                color: LunaBoje.breskva.withAlpha(tamno ? 90 : 200),
+                color: sema.primary.withAlpha(tamno ? 90 : 110),
               ),
             ),
           SafeArea(child: child),

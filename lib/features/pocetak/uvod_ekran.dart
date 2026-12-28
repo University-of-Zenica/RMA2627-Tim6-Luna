@@ -3,6 +3,7 @@ import '../../core/rute.dart';
 import '../../core/theme/luna_boje.dart';
 import '../../core/widgets/luna_dugme.dart';
 import '../../core/widgets/luna_pozadina.dart';
+import '../../core/prevodi.dart';
 
 class _Slajd {
   final IconData ikona;
@@ -13,26 +14,10 @@ class _Slajd {
 }
 
 const _slajdovi = [
-  _Slajd(
-    Icons.calendar_month_rounded,
-    'Prati svoj ciklus',
-    'Bilježi početak i kraj menstruacije i saznaj kada možeš očekivati sljedeću.',
-  ),
-  _Slajd(
-    Icons.mood_rounded,
-    'Razumij svoje tijelo',
-    'Svakodnevno unosi simptome, raspoloženje, energiju i san.',
-  ),
-  _Slajd(
-    Icons.local_florist_rounded,
-    'Plodni dani i ovulacija',
-    'Procjena plodnog perioda na osnovu historije tvojih ciklusa.',
-  ),
-  _Slajd(
-    Icons.notifications_active_rounded,
-    'Podsjetnici i izvještaji',
-    'Obavijesti koje ne zaboravljaju i PDF izvještaj za ginekologa.',
-  ),
+  _Slajd(Icons.calendar_month_rounded, 'slajd1_naslov', 'slajd1_opis'),
+  _Slajd(Icons.mood_rounded, 'slajd2_naslov', 'slajd2_opis'),
+  _Slajd(Icons.local_florist_rounded, 'slajd3_naslov', 'slajd3_opis'),
+  _Slajd(Icons.notifications_active_rounded, 'slajd4_naslov', 'slajd4_opis'),
 ];
 
 class UvodEkran extends StatefulWidget {
@@ -81,7 +66,7 @@ class _UvodEkranState extends State<UvodEkran> {
               alignment: Alignment.centerRight,
               child: TextButton(
                 onPressed: _naPrijavu,
-                child: const Text('Preskoči'),
+                child: Text(context.t('preskoci')),
               ),
             ),
             Expanded(
@@ -112,7 +97,7 @@ class _UvodEkranState extends State<UvodEkran> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24),
               child: LunaDugme(
-                tekst: _zadnji ? 'Počni' : 'Dalje',
+                tekst: context.t(_zadnji ? 'pocni' : 'dalje'),
                 onPressed: _dalje,
               ),
             ),
@@ -160,13 +145,13 @@ class _SlajdSadrzaj extends StatelessWidget {
           ),
           const SizedBox(height: 40),
           Text(
-            slajd.naslov,
+            context.t(slajd.naslov),
             textAlign: TextAlign.center,
             style: tema.textTheme.headlineMedium,
           ),
           const SizedBox(height: 12),
           Text(
-            slajd.opis,
+            context.t(slajd.opis),
             textAlign: TextAlign.center,
             style: tema.textTheme.bodyLarge?.copyWith(
               color: tema.colorScheme.onSurfaceVariant,

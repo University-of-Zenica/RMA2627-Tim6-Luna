@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../core/prevodi.dart';
 import '../../core/theme/luna_tema.dart';
 import '../../core/theme/theme_provider.dart';
 import '../../core/widgets/luna_app_bar.dart';
@@ -14,11 +15,11 @@ class PostavkeTemeEkran extends StatelessWidget {
     final tekstTema = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: const LunaAppBar(naslov: 'Izgled i tema'),
+      appBar: LunaAppBar(naslov: context.t('tema_naslov')),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
-          Text('Režim prikaza', style: tekstTema.titleMedium),
+          Text(context.t('tema_rezim'), style: tekstTema.titleMedium),
           const SizedBox(height: 8),
           LunaKartica(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
@@ -29,11 +30,11 @@ class PostavkeTemeEkran extends StatelessWidget {
                     ? Icons.dark_mode_rounded
                     : Icons.light_mode_rounded,
               ),
-              title: const Text('Tamna tema'),
+              title: Text(context.t('tema_tamna')),
               subtitle: Text(
                 themeProvider.jeTamna
-                    ? 'Uključena tamna pozadina'
-                    : 'Uključena svijetla pozadina',
+                    ? context.t('tema_tamna_opis')
+                    : context.t('tema_svijetla_opis'),
               ),
               value: themeProvider.jeTamna,
               onChanged: (vrijednost) =>
@@ -41,7 +42,7 @@ class PostavkeTemeEkran extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 24),
-          Text('Paleta boja', style: tekstTema.titleMedium),
+          Text(context.t('tema_paleta'), style: tekstTema.titleMedium),
           const SizedBox(height: 8),
           LunaKartica(
             child: Row(
@@ -73,7 +74,7 @@ class PostavkeTemeEkran extends StatelessWidget {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        paleta.naziv,
+                        context.t('paleta_${paleta.name}'),
                         style: tekstTema.bodyMedium?.copyWith(
                           fontWeight:
                               odabrana ? FontWeight.w700 : FontWeight.normal,
