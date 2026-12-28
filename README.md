@@ -69,3 +69,7 @@ flutter test
 - `lib/data/`: SQLite baza, repozitoriji, modeli
 - `lib/features/`: ekrani po funkcionalnostima
 - `backend/`: REST servis
+
+### Pokretanje backenda
+U folderu `backend/` pokrenuti: `npm.cmd start`.
+Za testiranje na fizičkom Android uređaju preko USB-a: `adb reverse tcp:3000 tcp:3000`.
