@@ -4,9 +4,9 @@ Mobilna aplikacija za praćenje menstrualnog ciklusa (Flutter, Android).
 Projektni zadatak iz predmeta Razvoj mobilnih aplikacija, UNZE, PTF 2026/2027.
 
 ## Tim (RMA2627-Tim6)
-- Adna Sarvan
-- Alma Ibrahimagić
-- Hana Jašarević
+- **Adna Sarvan** – skeleton projekta i dizajn sistem, uvodni ekrani i ikona, REST servis za prijavu, autentifikacija, jezik i pristupačnost, početni ekran, analitika, PDF izvještaj, popravka modula članaka, sinhronizacija profila, README, koordinacija tima
+- **Alma Ibrahimagić** – lokalna SQLite baza i repozitorij, kalendar i predikcija ciklusa, unos i historija simptoma, procjena ovulacije i plodnog prozora, temperatura i ovulacijski testovi
+- **Hana Jašarević** – tema i palete, ekran profila i REST profil na serveru, početni model i ekran članaka, lokalne obavijesti i podsjetnici
 
 ## Funkcionalnosti
 - Prijava i registracija (JWT), profil, teme, jezik (bosanski i engleski), pristupačnost
@@ -33,6 +33,7 @@ npm run dev
 Server radi na `http://localhost:3000`. Provjera: `http://localhost:3000/api/zdravlje`.
 
 ### Endpointi
+| GET | `/api/zdravlje` | provjera da servis radi |
 | Metoda | Putanja | Opis |
 |---|---|---|
 | POST | `/api/auth/registracija` | `{ime, email, lozinka}` |
