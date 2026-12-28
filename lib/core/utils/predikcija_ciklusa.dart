@@ -24,7 +24,12 @@ class PredikcijaCiklusa {
     return kopija;
   }
 
-  /// Prosječna dužina ciklusa u danima (razmak između početaka menstruacija).
+    /// Računa prosječnu dužinu ciklusa u danima kao razmak između početaka
+    /// uzastopnih menstruacija.
+    ///
+    /// Zanemaruje izuzetke kraće od [minDuzina] ili duže od [maxDuzina] dana.
+    /// Ako ima manje od [minIntervala] ispravnih razmaka, vraća [zadana].
+    /// U obzir uzima najviše posljednjih [maxIntervala] razmaka.
   static int prosjecnaDuzinaCiklusa(
     List<Ciklus> ciklusi, {
     int zadana = zadanaDuzinaCiklusa,
